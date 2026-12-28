@@ -1,0 +1,2545 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+      try{if(localStorage.getItem('cv-dark')==='1')document.documentElement.classList.add('dark');if(localStorage.getItem('cv-rtl')==='1')document.documentElement.setAttribute('dir','rtl');}catch(e){}
+    </script>
+    <title>CardioVita — Premium Heart Care Experience</title>
+    <style>
+                .h2-hero {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 3.5rem;
+            align-items: center;
+            min-height: 500px;
+            padding: 0.75rem 0 2rem;
+        }
+        .h2-hero-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .h2-hero-text .badge,
+        .h2-hero-text .badge-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+            align-self: flex-start;
+            font-size: 0.8125rem;
+            font-weight: 550;
+        }
+        .h2-hero-text h1 {
+            font-size: clamp(2.35rem, 4vw, 3.35rem);
+            font-weight: 600 !important;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.85rem;
+            color: var(--text);
+        }
+        .h2-hero-text p {
+            font-size: 1.0625rem;
+            font-weight: 450;
+            line-height: 1.65;
+            color: var(--text-light);
+            margin-bottom: 1.25rem;
+            max-width: 580px;
+        }
+        .h2-hero-text .hero-btn-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 0;
+        }
+        .h2-hero-img-wrap{position:relative}
+        .h2-hero-img{width:100%;height:460px;object-fit:cover;border-radius:var(--radius-xl)}
+        .h2-hero-stat{position:absolute;bottom:1.5rem;left:-1.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:.85rem 1.15rem;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:.6rem}
+        [dir="rtl"] .h2-hero-stat{left:auto;right:-1.5rem}
+        .h2-hero-stat i{color:var(--text);font-size:1.25rem}
+        .h2-hero-stat .stat-num{font-size:1.25rem;font-weight:600;color:var(--text)}
+        .h2-hero-stat .stat-txt{font-size:.75rem;color:var(--text-muted)}
+        .specialty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+        .specialty-card{display:flex;flex-direction:column;text-align:center;padding:0;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);transition:all var(--transition-normal);overflow:hidden}
+        .specialty-card:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:var(--shadow-md)}
+        .specialty-img-wrap{position:relative;width:100%;height:190px;overflow:hidden;z-index:1}
+        .specialty-img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 15%;transition:transform 0.4s ease}
+        .specialty-card:hover .specialty-img{transform:scale(1.05)}
+        .specialty-icon{position:relative;width:52px;height:52px;border-radius:50%;background:var(--bg-card);border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.25rem;box-shadow:0 4px 12px rgba(0,0,0,.25);margin:-26px auto .85rem;z-index:2;flex-shrink:0}
+        .specialty-content{position:relative;z-index:2;padding:0 1.35rem 1.5rem;flex:1;display:flex;flex-direction:column;align-items:center}
+        .specialty-card h3{font-size:1.05rem;margin-bottom:.4rem}
+        .specialty-card p{font-size:.84375rem;color:var(--text-muted)}
+        .zigzag-item{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-bottom:3rem}
+        .zigzag-item:last-child{margin-bottom:0}
+        .zigzag-item.reverse{direction:rtl}
+        .zigzag-item.reverse>*{direction:ltr}
+        .zigzag-img{width:100%;height:340px;object-fit:cover;border-radius:var(--radius-lg)}
+        .zigzag-text h3{font-size:1.35rem;margin-bottom:.6rem}
+        .zigzag-text p{font-size:.9375rem;margin-bottom:1rem}
+        .zigzag-features{display:flex;flex-direction:column;gap:.5rem}
+        .zigzag-feat{display:flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--text-light)}
+        .zigzag-feat i{color:var(--text-muted);font-size:.8rem;width:16px}
+        .zigzag-tags{display:flex;gap:.6rem;margin-top:1.25rem;flex-wrap:wrap}
+        .zigzag-tag{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .75rem;border-radius:var(--radius-full, 9999px);font-size:.78rem;font-weight:550;background:rgba(230,28,28,.08);color:var(--primary);border:1px solid rgba(230,28,28,.18)}
+        .zigzag-tag.alt{background:rgba(255,255,255,.05);color:var(--text);border:1px solid rgba(255,255,255,.1)}
+        html:not(.dark) .zigzag-tag.alt{background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.08);color:var(--text)}
+        .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+        .why-card{text-align:center;padding:2rem}
+        .why-icon{width:64px;height:64px;border-radius:var(--radius-lg);background:var(--bg-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text);font-size:1.5rem;margin:0 auto 1rem}
+        .why-card h3{font-size:1.1rem;margin-bottom:.5rem}
+        .why-card p{font-size:.875rem;line-height:1.6;max-width:320px;margin:0 auto}
+        .journey-section{position:relative}
+        .journey-timeline{display:flex;flex-direction:column;gap:2rem;max-width:700px;margin:0 auto;position:relative}
+        .journey-timeline::before{content:'';position:absolute;left:24px;top:0;bottom:0;width:2px;background:var(--primary)}
+        [dir="rtl"] .journey-timeline::before{left:auto;right:24px}
+        .journey-step{display:flex;gap:1.25rem;position:relative}
+        .journey-num{width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;font-size:1rem;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1}
+        .journey-step-content{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:1.25rem;flex:1}
+        .journey-step-content h4{font-size:1rem;margin-bottom:.3rem}
+        .journey-step-content p{font-size:.84375rem}
+        .h2-stats{position:relative;background-size:cover;background-position:center;padding:4rem 0}
+        .h2-stats-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(230, 28, 28,.94) 0%,rgba(185, 28, 28,.92) 45%,rgba(74, 7, 16,.96) 100%)}
+        html.dark .h2-stats-overlay,:root.dark .h2-stats-overlay{background:linear-gradient(135deg,rgba(185, 28, 28,.90) 0%,rgba(92, 13, 23,.94) 45%,rgba(15, 17, 23,.98) 100%)}
+        .h2-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative;z-index:2;text-align:center;color:#fff}
+        .h2-stat-val{font-size:2.5rem;font-weight:600;margin-bottom:.25rem}
+        .h2-stat-lbl{font-size:.9375rem;font-weight:450;opacity:.9}
+        .awards-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2rem}
+        .award-badge{text-align:center;padding:1.5rem;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);transition:all var(--transition-normal)}
+        .award-badge:hover{border-color:var(--primary);transform:translateY(-3px)}
+        .award-badge i{font-size:1.75rem;color:var(--text);margin-bottom:.6rem;display:block}
+        .award-badge h4{font-size:.9375rem;margin-bottom:.2rem}
+        .award-badge p{font-size:.8125rem;color:var(--text-muted)}
+        .spotlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+        .spotlight-card{position:relative;border-radius:var(--radius-lg);overflow:hidden;height:440px;border:1px solid rgba(230,28,28,.18);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+        .spotlight-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s ease}
+        .spotlight-card:hover img{transform:scale(1.03)}
+        .spotlight-caption{position:absolute;bottom:0;left:0;right:0;padding:2.75rem 1.5rem 1.35rem;background:linear-gradient(to top, rgba(18, 2, 5, 0.96) 0%, rgba(92, 12, 23, 0.88) 45%, rgba(185, 28, 28, 0.45) 75%, transparent 100%);color:#fff;z-index:2}
+        .spotlight-caption h3{font-size:1.2rem;font-weight:600;margin-bottom:.35rem;color:#fff;text-shadow:0 2px 10px rgba(230,28,28,.35),0 2px 4px rgba(0,0,0,.8)}
+        .spotlight-caption p{font-size:.875rem;line-height:1.55;color:rgba(255,255,255,.92);text-shadow:0 1px 4px rgba(0,0,0,.8)}
+        .h2-testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+        .h2-testimonial{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;position:relative;transition:all var(--transition-normal)}
+        .h2-testimonial:hover{border-color:var(--primary);box-shadow:var(--shadow-md)}
+        .h2-quote-mark{font-size:3rem;color:var(--primary);opacity:.2;line-height:1;margin-bottom:.5rem}
+        .h2-testimonial p{font-size:.9375rem;font-style:italic;color:var(--text-light);line-height:1.65;margin-bottom:1rem}
+        .h2-testimonial-author{display:flex;align-items:center;gap:.65rem}
+        .h2-testimonial-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--primary)}
+        .h2-testimonial-info h4{font-size:.875rem;margin-bottom:.1rem}
+        .h2-testimonial-info span{font-size:.75rem;color:var(--text-muted)}
+        /* ── Modern Split Newsletter Card ── */
+        .newsletter-modern-section {
+            padding: 4.5rem 0 5.5rem;
+            position: relative;
+            background: var(--bg);
+        }
+        .newsletter-modern-card {
+            background: linear-gradient(135deg, #38060D 0%, #680E1A 50%, #B91C1C 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(230, 28, 28, 0.18), 0 10px 30px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+        html.dark .newsletter-modern-card,
+        :root.dark .newsletter-modern-card {
+            background: linear-gradient(135deg, #150407 0%, #2E070F 50%, #680E1A 100%);
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 35px rgba(230, 28, 28, 0.2);
+        }
+        .newsletter-split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            align-items: stretch;
+            min-height: 440px;
+        }
+        .newsletter-image-col {
+            position: relative;
+            overflow: hidden;
+            min-height: 380px;
+        }
+        .newsletter-col-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .newsletter-image-col::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(26, 5, 9, 0.2) 0%, rgba(56, 6, 13, 0.65) 100%);
+            pointer-events: none;
+        }
+        .newsletter-img-badge {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            z-index: 2;
+            background: rgba(26, 5, 9, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(230, 28, 28, 0.35);
+            border-radius: 14px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(230, 28, 28, 0.15);
+        }
+        .newsletter-badge-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        .newsletter-img-badge strong {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1.2;
+        }
+        .newsletter-img-badge span {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.78);
+        }
+        .newsletter-content-col {
+            padding: 3.5rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+        .newsletter-content-col .cta-normal-badge {
+            align-self: flex-start;
+            width: fit-content;
+            display: inline-flex;
+        }
+        .newsletter-title {
+            color: #FFFFFF !important;
+            font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+            font-weight: 600 !important;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+        .newsletter-desc {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-size: 1.05rem;
+            font-weight: 400;
+            line-height: 1.65;
+            margin-bottom: 2rem;
+            max-width: 580px;
+        }
+        .newsletter-modern-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 1.75rem;
+            max-width: 540px;
+        }
+        .newsletter-input-group {
+            position: relative;
+            flex: 1 1 260px;
+            display: flex;
+            align-items: center;
+        }
+        .newsletter-field-icon {
+            position: absolute;
+            left: 16px;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 1rem;
+            pointer-events: none;
+            z-index: 5;
+            transition: color 0.2s ease;
+        }
+        .newsletter-modern-input {
+            width: 100%;
+            padding: 14px 18px 14px 44px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        .newsletter-modern-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .newsletter-modern-input:focus {
+            outline: none;
+            border-color: #E61C1C;
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: 0 0 0 3px rgba(230, 28, 28, 0.25);
+        }
+        .newsletter-modern-input:focus + .newsletter-field-icon {
+            color: #fff;
+        }
+        .newsletter-submit-btn {
+            background: #E61C1C;
+            color: #fff;
+            border: 1px solid #E61C1C;
+            border-radius: var(--radius-md);
+            padding: 14px 26px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px rgba(230, 28, 28, 0.35);
+        }
+        .newsletter-submit-btn:hover {
+            background: #d42247;
+            border-color: #d42247;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(230, 28, 28, 0.45);
+        }
+        .newsletter-trust-tags {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.825rem;
+            font-weight: 500;
+        }
+        .newsletter-trust-tags span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .newsletter-trust-tags i {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+        }
+        @media (max-width: 900px) {
+            .newsletter-split-grid {
+                grid-template-columns: 1fr;
+            }
+            .newsletter-image-col {
+                min-height: 280px;
+                height: 280px;
+            }
+            .newsletter-content-col {
+                padding: 2.75rem 1.75rem;
+                text-align: center;
+                align-items: center;
+                display: flex;
+                flex-direction: column;
+            }
+            .newsletter-title,
+            .newsletter-desc {
+                text-align: center;
+            }
+            .newsletter-modern-form {
+                margin-left: auto;
+                margin-right: auto;
+                width: 100%;
+            }
+            .newsletter-trust-tags {
+                justify-content: center !important;
+                align-items: center !important;
+                text-align: center !important;
+                margin: 0 auto !important;
+                width: 100% !important;
+            }
+        }
+        @media (max-width: 540px) {
+            .newsletter-content-col {
+                padding: 2.25rem 1.25rem !important;
+                justify-content: flex-start !important;
+                text-align: center !important;
+                align-items: center !important;
+                display: flex;
+                flex-direction: column;
+            }
+            .newsletter-title {
+                text-align: center !important;
+            }
+            .newsletter-desc {
+                margin-bottom: 1.25rem !important;
+                text-align: center !important;
+            }
+            .newsletter-modern-form {
+                flex-direction: column;
+                gap: 12px;
+                margin-bottom: 1.25rem;
+                width: 100%;
+            }
+            .newsletter-input-group {
+                flex: none !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+            .newsletter-submit-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .newsletter-trust-tags {
+                justify-content: center !important;
+                align-items: center !important;
+                text-align: center !important;
+                width: 100% !important;
+                gap: 10px !important;
+                flex-direction: column !important;
+                margin: 0 auto !important;
+            }
+            .newsletter-trust-tags span {
+                justify-content: center !important;
+                display: inline-flex !important;
+            }
+        }
+        [dir="rtl"] .newsletter-field-icon {
+            left: auto;
+            right: 16px;
+        }
+        [dir="rtl"] .newsletter-modern-input {
+            padding: 14px 44px 14px 18px;
+        }
+        [dir="rtl"] .newsletter-img-badge {
+            left: auto;
+            right: 24px;
+        }
+        [dir="rtl"] .newsletter-image-col::after {
+            background: linear-gradient(to left, rgba(26, 5, 9, 0.2) 0%, rgba(56, 6, 13, 0.65) 100%);
+        }
+        @media (max-width: 1024px) {
+            .h2-hero {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+                min-height: auto;
+                text-align: center;
+                padding: 2rem 0;
+            }
+            .h2-hero-text {
+                align-items: center !important;
+                text-align: center !important;
+                max-width: 680px;
+                margin: 0 auto !important;
+                width: 100%;
+            }
+            .h2-hero-text .badge,
+            .h2-hero-text .badge-primary {
+                align-self: center !important;
+                margin: 0 auto 1.25rem !important;
+            }
+            .h2-hero-text h1 {
+                text-align: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                width: 100% !important;
+            }
+            .h2-hero-text p {
+                text-align: center !important;
+                margin: 0 auto 1.25rem !important;
+                max-width: 600px;
+                width: 100% !important;
+            }
+            .h2-hero-text .hero-btn-group {
+                justify-content: center !important;
+                align-items: center !important;
+                margin: 0 auto !important;
+                width: 100% !important;
+            }
+            .h2-hero-visual-wrap {
+                margin: 0 auto;
+            }
+            .h2-hero-img { height: 360px; }
+            .specialty-grid, .why-grid, .awards-badges, .h2-stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .specialty-img-wrap { height: 265px; }
+            .zigzag-item {
+                gap: 2rem;
+            }
+            .spotlight-grid { grid-template-columns: 1fr; }
+            .spotlight-card { height: 480px; }
+            .h2-testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .why-grid .why-card:nth-child(3),
+            .why-grid .why-card:nth-child(3):last-child,
+            .h2-testimonial-grid .h2-testimonial:nth-child(3),
+            .h2-testimonial-grid .h2-testimonial:nth-child(3):last-child {
+                grid-column: 1 / -1 !important;
+                max-width: calc(50% - 0.75rem) !important;
+                margin: 0 auto !important;
+                justify-self: center !important;
+                width: 100% !important;
+            }
+        }
+        @media (max-width: 768px) {
+            .specialty-grid, .why-grid, .h2-testimonial-grid { grid-template-columns: 1fr; }
+            .why-grid .why-card:nth-child(3),
+            .why-grid .why-card:nth-child(3):last-child,
+            .h2-testimonial-grid .h2-testimonial:nth-child(3),
+            .h2-testimonial-grid .h2-testimonial:nth-child(3):last-child {
+                grid-column: auto !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                justify-self: auto !important;
+            }
+            .h2-hero-text {
+                max-width: 100%;
+                align-items: center !important;
+                text-align: center !important;
+                margin: 0 auto !important;
+            }
+            .h2-hero-text .badge,
+            .h2-hero-text .badge-primary {
+                align-self: center !important;
+                margin: 0 auto 1rem !important;
+            }
+            .h2-hero-text h1 {
+                text-align: center !important;
+            }
+            .h2-hero-text p {
+                text-align: center !important;
+                margin: 0 auto 1.25rem !important;
+            }
+            .h2-hero-text .hero-btn-group {
+                justify-content: center !important;
+                align-items: center !important;
+                margin: 0 auto !important;
+            }
+            .awards-badges { grid-template-columns: repeat(2, 1fr); }
+            .h2-hero-img { height: 280px; }
+            .zigzag-item, .zigzag-item.reverse {
+                grid-template-columns: 1fr;
+                direction: ltr;
+                text-align: center;
+                gap: 2rem;
+            }
+            .zigzag-text {
+                text-align: center !important;
+                max-width: 680px;
+                margin: 0 auto 1.5rem !important;
+                display: flex;
+                flex-direction: column;
+                align-items: center !important;
+                width: 100%;
+            }
+            .zigzag-text h3 {
+                text-align: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                width: 100%;
+            }
+            .zigzag-text p {
+                text-align: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                width: 100%;
+            }
+            .zigzag-features {
+                display: inline-flex !important;
+                flex-direction: column;
+                align-items: flex-start !important;
+                margin: 0 auto !important;
+                text-align: left;
+            }
+            .zigzag-feat {
+                justify-content: flex-start;
+            }
+            .zigzag-tags {
+                justify-content: center !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+            }
+            .zigzag-img {
+                max-width: 680px;
+                margin: 0 auto;
+                width: 100%;
+                height: 260px;
+            }
+            .specialty-img-wrap { height: 380px; }
+            .spotlight-card { height: 400px; }
+            .newsletter-form { flex-direction: column; }
+        }
+        @media (max-width: 480px) {
+            .specialty-img-wrap { height: 240px; }
+            .spotlight-card { height: 340px; }
+        }
+        @media (max-width: 360px) {
+            .specialty-img-wrap { height: 200px; }
+            .h2-stats-grid, .awards-badges { grid-template-columns: 1fr; }
+        }
+    
+        /* ═════════════════════════════════════════════════════════════
+           REALISTIC ANATOMICAL CARDIAC HUD HERO VISUAL (HOME 2)
+           ═════════════════════════════════════════════════════════════ */
+        :root {
+            --cardiac-duration: 0.833s;
+            --cardiac-bpm: 72;
+        }
+
+        .h2-hero-visual-wrap {
+            position: relative;
+        }
+
+        .cardiac-hero-card {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            background: linear-gradient(155deg, #FFFFFF 0%, #FFF5F5 45%, #FFEAEA 100%);
+            border-radius: var(--radius-xl, 24px);
+            border: 1px solid rgba(230, 28, 28, 0.2);
+            box-shadow: 0 20px 48px rgba(15, 23, 42, 0.07), 0 8px 28px rgba(230, 28, 28, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            overflow: hidden;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        /* Dark Mode Hero Card */
+        html.dark .cardiac-hero-card,
+        :root.dark .cardiac-hero-card {
+            background: radial-gradient(circle at 50% 42%, rgba(230, 28, 28, 0.35) 0%, rgba(35, 8, 12, 0.95) 58%, #0D0305 100%);
+            border-color: rgba(255, 255, 255, 0.14);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 50px rgba(230, 28, 28, 0.35);
+        }
+
+        /* Background grid */
+        .cardiac-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(230, 28, 28, 0.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(230, 28, 28, 0.055) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        html.dark .cardiac-grid-bg,
+        :root.dark .cardiac-grid-bg {
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+        }
+
+        /* Top HUD Header */
+        .cardiac-top-hud {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .rhythm-toggle-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #F1F5F9;
+            padding: 3px;
+            border-radius: 999px;
+            border: 1px solid #E2E8F0;
+            backdrop-filter: blur(8px);
+        }
+
+        html.dark .rhythm-toggle-group,
+        :root.dark .rhythm-toggle-group {
+            background: rgba(15, 23, 42, 0.75);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .rhythm-pill-btn {
+            padding: 4px 11px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            color: #64748B;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .rhythm-pill-btn:hover {
+            color: #1E293B;
+        }
+
+        html.dark .rhythm-pill-btn,
+        :root.dark .rhythm-pill-btn {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        html.dark .rhythm-pill-btn:hover,
+        :root.dark .rhythm-pill-btn:hover {
+            color: #FFFFFF;
+        }
+
+        .rhythm-pill-btn.active {
+            background: #E61C1C;
+            color: #FFFFFF;
+            box-shadow: 0 2px 8px rgba(230, 28, 28, 0.35);
+        }
+
+        html.dark .rhythm-pill-btn.active,
+        :root.dark .rhythm-pill-btn.active {
+            box-shadow: 0 2px 8px rgba(230, 28, 28, 0.45);
+        }
+
+        .cardiac-live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #FFF1F2;
+            border: 1px solid rgba(230, 28, 28, 0.22);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #E61C1C;
+            backdrop-filter: blur(8px);
+        }
+
+        html.dark .cardiac-live-badge,
+        :root.dark .cardiac-live-badge {
+            background: rgba(15, 23, 42, 0.75);
+            border-color: rgba(56, 189, 248, 0.3);
+            color: #38BDF8;
+        }
+
+        .live-beacon-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #FF2E44;
+            box-shadow: 0 0 8px #FF2E44;
+            animation: beaconBlink 1.2s infinite;
+        }
+
+        .live-nsr-tag {
+            font-weight: 400;
+            font-size: 0.6875rem;
+            color: #64748B;
+        }
+
+        html.dark .live-nsr-tag,
+        :root.dark .live-nsr-tag {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes beaconBlink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.75); }
+        }
+
+        /* Center Stage: Realistic Anatomical Beating Heart */
+        .cardiac-center-stage {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            margin: 6px 0;
+            min-height: 280px;
+        }
+
+        /* Realistic Anatomical Heart Container */
+        .realistic-heart-wrap {
+            position: relative;
+            width: 265px;
+            height: 325px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: cardiacLubDub var(--cardiac-duration, 0.833s) infinite ease-in-out;
+            transform-origin: 50% 55%;
+            filter: drop-shadow(0 14px 36px rgba(230, 28, 28, 0.42)) drop-shadow(0 0 20px rgba(255, 77, 77, 0.22));
+            user-select: none;
+        }
+
+        html.dark .realistic-heart-wrap,
+        :root.dark .realistic-heart-wrap {
+            filter: drop-shadow(0 14px 44px rgba(230, 28, 28, 0.65)) drop-shadow(0 0 28px rgba(255, 77, 77, 0.35));
+        }
+
+        .realistic-heart-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            filter: contrast(1.08) brightness(1.02);
+            display: block;
+        }
+
+        /* Physiologically accurate lub-dub double beat */
+        @keyframes cardiacLubDub {
+            0%   { transform: scale(1) rotate(0deg); }
+            12%  { transform: scale(1.05) rotate(-1deg); } /* Atrial systole */
+            22%  { transform: scale(0.98) rotate(0.5deg); }  /* Isovolumetric contraction */
+            34%  { transform: scale(1.08) rotate(1.4deg); }   /* Ventricular systole (ejection) */
+            48%  { transform: scale(0.97) rotate(-0.5deg); }  /* Elastic recoil */
+            64%  { transform: scale(1.01) rotate(0deg); }    /* Rapid filling */
+            76%  { transform: scale(1) rotate(0deg); }       /* Diastasis */
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        /* Bottom Lead II ECG Telemetry */
+        .cardiac-bottom-hud {
+            position: relative;
+            z-index: 5;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: var(--radius-md, 12px);
+            padding: 0.65rem 0.9rem;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            backdrop-filter: blur(8px);
+        }
+
+        html.dark .cardiac-bottom-hud,
+        :root.dark .cardiac-bottom-hud {
+            background: rgba(11, 18, 33, 0.85);
+            border-color: rgba(56, 189, 248, 0.22);
+            box-shadow: none;
+        }
+
+        .ecg-hud-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #1E293B;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.35rem;
+        }
+
+        .ecg-hud-header i {
+            color: #E61C1C;
+            margin-right: 3px;
+        }
+
+        html.dark .ecg-hud-header,
+        :root.dark .ecg-hud-header {
+            color: #38BDF8;
+        }
+
+        html.dark .ecg-hud-header i,
+        :root.dark .ecg-hud-header i {
+            color: #38BDF8;
+        }
+
+        .ecg-sync-tag {
+            color: #FF2E44;
+            font-weight: 700;
+        }
+
+        html.dark .ecg-sync-tag,
+        :root.dark .ecg-sync-tag {
+            color: #FF2E44;
+        }
+
+        .ecg-canvas-wrap {
+            width: 100%;
+            height: 48px;
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #080E1A;
+            border: 1px solid rgba(15, 23, 42, 0.15);
+        }
+
+        html.dark .ecg-canvas-wrap,
+        :root.dark .ecg-canvas-wrap {
+            background: rgba(3, 7, 18, 0.75);
+            border-color: rgba(56, 189, 248, 0.15);
+        }
+
+        #cardiacWaveCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .cardiac-telemetry-metrics {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 0.45rem;
+            padding-top: 0.35rem;
+            border-top: 1px solid #E2E8F0;
+            font-size: 0.6875rem;
+            color: #64748B;
+        }
+
+        html.dark .cardiac-telemetry-metrics,
+        :root.dark .cardiac-telemetry-metrics {
+            border-top-color: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .telemetry-mini-val {
+            font-weight: 700;
+            color: #E61C1C;
+        }
+
+        html.dark .telemetry-mini-val,
+        :root.dark .telemetry-mini-val {
+            color: #38BDF8;
+        }
+
+        .telemetry-mini-val.ef-val {
+            color: #FFFFFF;
+        }
+
+        html.dark .telemetry-mini-val.ef-val,
+        :root.dark .telemetry-mini-val.ef-val {
+            color: #FFFFFF;
+        }
+
+        /* Mobile View - Live Cardiac HUD Display */
+        @media (max-width: 768px) {
+            .h2-hero-visual-wrap {
+                display: block !important;
+                width: 100%;
+                max-width: 440px;
+                margin: 2rem auto 0;
+            }
+
+            .cardiac-hero-card {
+                height: auto;
+                min-height: 440px;
+                padding: 1.15rem 1rem;
+                border-radius: var(--radius-lg, 16px);
+                gap: 0.75rem;
+            }
+
+            .cardiac-top-hud {
+                flex-wrap: wrap;
+                gap: 6px;
+                justify-content: space-between;
+            }
+
+            .rhythm-toggle-group {
+                gap: 4px;
+                padding: 2px;
+            }
+
+            .rhythm-pill-btn {
+                padding: 4px 9px;
+                font-size: 0.7rem;
+            }
+
+            .cardiac-live-badge {
+                padding: 4px 10px;
+                font-size: 0.72rem;
+            }
+
+            .cardiac-center-stage {
+                min-height: 250px;
+                margin: 4px 0;
+            }
+
+            .realistic-heart-wrap {
+                width: 220px;
+                height: 270px;
+            }
+
+            .cardiac-bottom-hud {
+                padding: 0.6rem 0.8rem;
+            }
+
+            .ecg-canvas-wrap {
+                height: 44px;
+            }
+
+            .cardiac-telemetry-metrics {
+                font-size: 0.6875rem;
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .h2-hero-visual-wrap {
+                max-width: 100%;
+                margin: 1.5rem auto 0;
+            }
+
+            .cardiac-hero-card {
+                min-height: 420px;
+                padding: 0.85rem;
+            }
+
+            .cardiac-top-hud {
+                justify-content: center;
+            }
+
+            .realistic-heart-wrap {
+                width: 185px;
+                height: 230px;
+            }
+
+            .cardiac-telemetry-metrics {
+                font-size: 0.625rem;
+                justify-content: space-between;
+            }
+        }
+
+        /* ═════════════════════════════════════════════════════════════
+           NEW SECTION 1: INTERACTIVE HEART AGE & VITALITY CALCULATOR
+           ═════════════════════════════════════════════════════════════ */
+        .vitality-calc-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            box-shadow: var(--shadow-lg, 0 15px 40px rgba(0,0,0,0.06));
+            position: relative;
+            overflow: hidden;
+        }
+        html.dark .vitality-calc-card {
+            background: linear-gradient(145deg, #0e1726 0%, #070d18 100%);
+            border-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 40px rgba(230, 28, 28, 0.15);
+        }
+        .vitality-calc-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 3rem;
+            align-items: stretch;
+        }
+        .vitality-form-pane {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+            min-width: 0;
+        }
+        .vitality-field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+        .vitality-field-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .vitality-val-badge {
+            background: rgba(230, 28, 28, 0.1);
+            color: var(--primary);
+            font-size: 0.8125rem;
+            font-weight: 700;
+            padding: 0.2rem 0.65rem;
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(230, 28, 28, 0.2);
+        }
+        html.dark .vitality-val-badge {
+            background: rgba(230, 28, 28, 0.16);
+            color: #FF6B6B;
+            border-color: rgba(230, 28, 28, 0.35);
+        }
+        .vitality-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--border);
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+        .vitality-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 8px rgba(230, 28, 28, 0.4);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .vitality-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        .vitality-segmented-pills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.6rem;
+        }
+        .vitality-pill-btn {
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.65rem 0.5rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            text-align: center;
+            transition: all var(--transition-fast, 0.2s ease);
+        }
+        .vitality-pill-btn:hover {
+            border-color: var(--primary);
+            color: var(--text);
+        }
+        .vitality-pill-btn.active {
+            background: rgba(230, 28, 28, 0.08);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 2px 10px rgba(230, 28, 28, 0.12);
+        }
+        html.dark .vitality-pill-btn.active {
+            background: rgba(230, 28, 28, 0.2);
+            color: #FFFFFF;
+            border-color: var(--primary);
+        }
+        .vitality-check-row {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .vitality-check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.84375rem;
+            color: var(--text-light);
+            cursor: pointer;
+            user-select: none;
+        }
+        .vitality-check-label input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Results Display Pane */
+        .vitality-result-pane {
+            background: linear-gradient(145deg, rgba(230, 28, 28, 0.04) 0%, rgba(15, 23, 42, 0.03) 100%);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+        .vitality-result-pane > div {
+            max-width: 100%;
+            min-width: 0;
+        }
+        html.dark .vitality-result-pane {
+            background: linear-gradient(145deg, rgba(230, 28, 28, 0.08) 0%, rgba(15, 23, 42, 0.6) 100%);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+        .vitality-gauge-wrap {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .vitality-svg-ring {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+        .vitality-svg-ring circle {
+            fill: none;
+            stroke-width: 11;
+            stroke-linecap: round;
+        }
+        .vitality-ring-bg {
+            stroke: var(--border);
+            opacity: 0.6;
+        }
+        html.dark .vitality-ring-bg {
+            stroke: rgba(255, 255, 255, 0.12);
+        }
+        .vitality-ring-fill {
+            stroke: #10B981;
+            stroke-dasharray: 440;
+            stroke-dashoffset: 88;
+            transition: stroke-dashoffset 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), stroke 0.4s ease;
+        }
+        .vitality-gauge-center {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .vitality-score-num {
+            font-size: 2.35rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--text);
+        }
+        .vitality-score-lbl {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .vitality-delta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            padding: 0.35rem 0.9rem;
+            border-radius: var(--radius-full);
+            margin-bottom: 0.85rem;
+        }
+        .vitality-delta-badge.optimal {
+            background: rgba(16, 185, 129, 0.14);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        html.dark .vitality-delta-badge.optimal {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34D399;
+            border-color: rgba(16, 185, 129, 0.4);
+        }
+        .vitality-delta-badge.elevated {
+            background: rgba(245, 158, 11, 0.14);
+            color: #D97706;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        html.dark .vitality-delta-badge.elevated {
+            background: rgba(245, 158, 11, 0.2);
+            color: #FBBF24;
+            border-color: rgba(245, 158, 11, 0.4);
+        }
+        .vitality-delta-badge.action {
+            background: rgba(239, 68, 68, 0.14);
+            color: #DC2626;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        html.dark .vitality-delta-badge.action {
+            background: rgba(239, 68, 68, 0.2);
+            color: #F87171;
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+        .vitality-status-desc {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            line-height: 1.55;
+            margin-bottom: 1.5rem;
+            max-width: 320px;
+        }
+        .vitality-action-btns {
+            display: flex;
+            gap: 0.75rem;
+            width: 100%;
+            flex-direction: column;
+        }
+        .vitality-action-btns .btn {
+            justify-content: center;
+            width: 100%;
+            padding: 0.65rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 900px) {
+            .vitality-calc-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2.25rem;
+            }
+            .vitality-calc-card {
+                padding: 2.25rem 1.5rem;
+            }
+        }
+        @media (max-width: 575px) {
+            .vitality-calc-card {
+                padding: 1.5rem 1rem;
+            }
+            .vitality-result-pane {
+                padding: 1.5rem 1rem;
+            }
+            .vitality-segmented-pills {
+                gap: 0.4rem;
+            }
+            .vitality-pill-btn {
+                padding: 0.55rem 0.35rem;
+                font-size: 0.75rem;
+                min-width: 0;
+            }
+            .vitality-action-btns .btn {
+                white-space: normal;
+                text-align: center;
+                padding: 0.65rem 0.85rem !important;
+                font-size: 0.8125rem !important;
+                line-height: 1.35;
+            }
+        }
+
+        /* ═════════════════════════════════════════════════════════════
+           NEW SECTION 2: CARDIOVASCULAR CARE FAQS & PATIENT GUIDE
+           ═════════════════════════════════════════════════════════════ */
+        .h2-faq-section {
+            position: relative;
+            background: var(--bg-alt);
+            padding: 5rem 0;
+        }
+        .h2-faq-filter-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+        .h2-faq-tab-btn {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-full);
+            padding: 0.55rem 1.25rem;
+            font-size: 0.84375rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all var(--transition-fast, 0.2s ease);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .h2-faq-tab-btn:hover {
+            border-color: var(--primary);
+            color: var(--text);
+            transform: translateY(-1px);
+        }
+        .h2-faq-tab-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 14px rgba(230, 28, 28, 0.3);
+        }
+        .h2-faq-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.5rem;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .h2-faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .h2-faq-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: border-color var(--transition-fast, 0.2s ease), box-shadow var(--transition-fast, 0.2s ease);
+        }
+        .h2-faq-card.active {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm, 0 4px 16px rgba(0, 0, 0, 0.05));
+        }
+        .h2-faq-header {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            cursor: pointer;
+            user-select: none;
+            background: transparent;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+        }
+        [dir="rtl"] .h2-faq-header {
+            text-align: right;
+        }
+        .h2-faq-question-text {
+            font-size: 0.96875rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .h2-faq-question-text i {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .h2-faq-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--bg-alt);
+            color: var(--text);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+        }
+        .h2-faq-card.active .h2-faq-icon {
+            transform: rotate(180deg);
+            background: var(--text);
+            color: var(--bg);
+        }
+        .h2-faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.3s ease;
+            padding: 0 1.5rem;
+            font-size: 0.875rem;
+            line-height: 1.65;
+            color: var(--text-light);
+        }
+        .h2-faq-card.active .h2-faq-body {
+            max-height: 280px;
+            padding: 0 1.5rem 1.35rem;
+        }
+
+        /* Concierge Help Box */
+        .h2-concierge-card {
+            background: linear-gradient(135deg, #38060D 0%, #680E1A 50%, #B91C1C 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem 2rem;
+            color: #FFFFFF;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            align-self: center;
+        }
+        html.dark .h2-concierge-card {
+            background: linear-gradient(135deg, #150407 0%, #2E070F 45%, #680E1A 100%);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+        .h2-concierge-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            color: #FFFFFF;
+            margin: 0 auto 1.25rem;
+        }
+        .h2-concierge-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600 !important;
+            color: #FFFFFF;
+            margin-bottom: 0.65rem;
+            text-align: center;
+        }
+        .h2-concierge-card p {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.6;
+            margin: 0 auto 1.5rem;
+            max-width: 320px;
+            text-align: center;
+        }
+        .h2-concierge-phone {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            padding: 0.85rem 1.25rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            margin: 0 auto 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            width: 100%;
+            max-width: 300px;
+            text-align: left;
+        }
+        .h2-concierge-phone i {
+            color: #FFFFFF;
+            font-size: 1.15rem;
+        }
+        .h2-concierge-phone div {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.85;
+        }
+        .h2-concierge-phone strong {
+            font-size: 1.05rem;
+            color: #FFFFFF;
+            letter-spacing: 0.02em;
+        }
+        .h2-concierge-hours {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-top: 1.1rem;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .h2-faq-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .h2-concierge-card {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+    <main>
+
+        <!-- HERO SLIDER -->
+        <section class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="hero-slide active">
+                <img src="assets/images/hero-heart-care.jpg" alt="Heart Care" class="hero-slide-bg">
+                <div class="hero-slide-overlay"></div>
+                <div class="container hero-slide-container">
+                    <div class="hero-grid">
+                        <div class="hero-main-col">
+                            <div class="hero-badge-pill">
+                                <span class="hero-badge-pulse"></span>
+                                <i class="fas fa-heart-pulse"></i>
+                                <span>24/7 Critical & Emergency Care</span>
+                            </div>
+                            <h1 class="hero-slide-title">Advanced Cardiology for<br><span class="hero-gradient-text">a Healthier Tomorrow</span></h1>
+                            <p class="hero-slide-subtitle">Experience the finest in cardiovascular medicine. From 24/7 rapid door-to-balloon emergency response to cutting-edge catheterization, our renowned specialists protect every beat.</p>
+                            <div class="hero-btn-group">
+                                <a href="contact.html" class="btn btn-primary btn-lg"><i class="fas fa-calendar-check"></i> Book Consultation</a>
+                                <a href="services.html" class="btn hero-btn-glass btn-lg"><i class="fas fa-stethoscope"></i> Our Services</a>
+                            </div>
+                            <div class="hero-trust-bar">
+                                <div class="hero-trust-item"><i class="fas fa-shield-halved"></i> JCI Accredited Hospital</div>
+                                <div class="hero-trust-item"><i class="fas fa-user-doctor"></i> 15+ Board Specialists</div>
+                                <div class="hero-trust-item"><i class="fas fa-star"></i> 99.4% Procedure Success</div>
+                            </div>
+                        </div>
+                        <div class="hero-side-col">
+                            <div class="hero-glass-card">
+                                <div class="hero-glass-header">
+                                    <div class="hero-glass-title">
+                                        <span class="hero-badge-pulse"></span>
+                                        <span>24/7 Rapid Response</span>
+                                    </div>
+                                    <span class="hero-glass-tag">CRITICAL CARE</span>
+                                </div>
+                                <div class="hero-hotline-box">
+                                    <div class="hero-hotline-icon"><i class="fas fa-phone-volume"></i></div>
+                                    <div>
+                                        <div class="hero-hotline-label">Emergency Cardiac Hotline</div>
+                                        <div class="hero-hotline-number">(555) 911-HEART</div>
+                                    </div>
+                                </div>
+                                <div class="hero-glass-metrics">
+                                    <div class="hero-metric-pill">
+                                        <div class="hero-metric-val">&lt; 45m</div>
+                                        <div class="hero-metric-lbl">Door-to-Balloon</div>
+                                    </div>
+                                    <div class="hero-metric-pill">
+                                        <div class="hero-metric-val">24/7</div>
+                                        <div class="hero-metric-lbl">Cath Lab Ready</div>
+                                    </div>
+                                    <div class="hero-metric-pill">
+                                        <div class="hero-metric-val">100%</div>
+                                        <div class="hero-metric-lbl">ICU Monitored</div>
+                                    </div>
+                                </div>
+                                <div class="hero-glass-footer">
+                                    <a href="contact.html" class="hero-glass-link">Emergency Arrival Protocols <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero-slide">
+                <img src="assets/images/hero-diagnostics.jpg" alt="Diagnostics" class="hero-slide-bg">
+                <div class="hero-slide-overlay"></div>
+                <div class="container hero-slide-container">
+                    <div class="hero-grid">
+                        <div class="hero-main-col">
+                            <div class="hero-badge-pill">
+                                <span class="hero-badge-pulse"></span>
+                                <i class="fas fa-microscope"></i>
+                                <span>State-of-the-Art Diagnostics</span>
+                            </div>
+                            <h1 class="hero-slide-title">Advanced Cardiac<br><span class="hero-gradient-text">Precision Diagnostics</span></h1>
+                            <p class="hero-slide-subtitle">Ultra-precise imaging, continuous ECG telemetry, and clinical stress profiling to uncover cardiovascular conditions before symptoms arise.</p>
+                            <div class="hero-btn-group">
+                                <a href="services.html" class="btn btn-primary btn-lg"><i class="fas fa-magnifying-glass"></i> Explore Diagnostics</a>
+                                <a href="doctors.html" class="btn hero-btn-glass btn-lg"><i class="fas fa-user-doctor"></i> Meet Our Doctors</a>
+                            </div>
+                            <div class="hero-trust-bar">
+                                <div class="hero-trust-item"><i class="fas fa-bolt"></i> Same-Day Results</div>
+                                <div class="hero-trust-item"><i class="fas fa-file-waveform"></i> 12-Lead Digital ECG</div>
+                                <div class="hero-trust-item"><i class="fas fa-certificate"></i> AI-Enhanced Precision</div>
+                            </div>
+                        </div>
+                        <div class="hero-side-col">
+                            <div class="hero-glass-card">
+                                <div class="hero-glass-header">
+                                    <div class="hero-glass-title">
+                                        <i class="fas fa-heart-pulse"></i>
+                                        <span>Diagnostic Capabilities</span>
+                                    </div>
+                                    <span class="hero-glass-tag">PORTAL READY</span>
+                                </div>
+                                <div class="hero-capabilities-list">
+                                    <div class="hero-cap-item">
+                                        <div class="hero-cap-bullet"><i class="fas fa-check"></i></div>
+                                        <div>
+                                            <div class="hero-cap-title">12-Lead ECG & 14-Day Holter</div>
+                                            <div class="hero-cap-desc">Continuous arrhythmia capture & AI rhythm review</div>
+                                        </div>
+                                    </div>
+                                    <div class="hero-cap-item">
+                                        <div class="hero-cap-bullet"><i class="fas fa-check"></i></div>
+                                        <div>
+                                            <div class="hero-cap-title">4D Color Doppler Echocardiogram</div>
+                                            <div class="hero-cap-desc">Hemodynamic flow & myocardial wall strain imaging</div>
+                                        </div>
+                                    </div>
+                                    <div class="hero-cap-item">
+                                        <div class="hero-cap-bullet"><i class="fas fa-check"></i></div>
+                                        <div>
+                                            <div class="hero-cap-title">Low-Dose Cardiac CT Angiography</div>
+                                            <div class="hero-cap-desc">Sub-millimeter calcium score & plaque mapping</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hero-glass-footer">
+                                    <a href="services.html" class="hero-glass-link">View Diagnostic Tests & Prep <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="hero-slide">
+                <img src="assets/images/hero-surgery.jpg" alt="Surgery" class="hero-slide-bg">
+                <div class="hero-slide-overlay"></div>
+                <div class="container hero-slide-container">
+                    <div class="hero-grid">
+                        <div class="hero-main-col">
+                            <div class="hero-badge-pill">
+                                <span class="hero-badge-pulse"></span>
+                                <i class="fas fa-stethoscope"></i>
+                                <span>Interventional Excellence</span>
+                            </div>
+                            <h1 class="hero-slide-title">Interventional<br><span class="hero-gradient-text">Cardiology Leadership</span></h1>
+                            <p class="hero-slide-subtitle">Transformative catheter-based interventions, transcatheter valve replacement (TAVR), and precision electrophysiology for faster, safer recoveries.</p>
+                            <div class="hero-btn-group">
+                                <a href="pricing.html" class="btn btn-primary btn-lg"><i class="fas fa-file-invoice-dollar"></i> View Pricing</a>
+                                <a href="contact.html" class="btn hero-btn-glass btn-lg"><i class="fas fa-envelope"></i> Contact Clinic</a>
+                            </div>
+                            <div class="hero-trust-bar">
+                                <div class="hero-trust-item"><i class="fas fa-clock"></i> Same-Day Discharge Options</div>
+                                <div class="hero-trust-item"><i class="fas fa-hospital"></i> Hybrid Cath Suites</div>
+                                <div class="hero-trust-item"><i class="fas fa-bed"></i> 1.2 Days Avg Recovery</div>
+                            </div>
+                        </div>
+                        <div class="hero-side-col">
+                            <div class="hero-glass-card">
+                                <div class="hero-glass-header">
+                                    <div class="hero-glass-title">
+                                        <i class="fas fa-hospital-user"></i>
+                                        <span>Surgical & Interventional Suite</span>
+                                    </div>
+                                    <span class="hero-glass-tag">HYBRID THEATRE</span>
+                                </div>
+                                <div class="hero-capabilities-list">
+                                    <div class="hero-cap-item">
+                                        <div class="hero-cap-bullet"><i class="fas fa-check"></i></div>
+                                        <div>
+                                            <div class="hero-cap-title">Radial-First Coronary Angioplasty</div>
+                                            <div class="hero-cap-desc">Minimally invasive wrist access reduces recovery time</div>
+                                        </div>
+                                    </div>
+                                    <div class="hero-cap-item">
+                                        <div class="hero-cap-bullet"><i class="fas fa-check"></i></div>
+                                        <div>
+                                            <div class="hero-cap-title">TAVR & Mitral Clip Repair</div>
+                                            <div class="hero-cap-desc">Surgical valve repair without open-heart surgery</div>
+                                        </div>
+                                    </div>
+                                    <div class="hero-cap-item">
+                                        <div class="hero-cap-bullet"><i class="fas fa-check"></i></div>
+                                        <div>
+                                            <div class="hero-cap-title">Electrophysiology & 3D Mapping</div>
+                                            <div class="hero-cap-desc">Targeted ablation for atrial fibrillation & flutter</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hero-glass-footer">
+                                    <a href="pricing.html" class="hero-glass-link">Explore Procedure Packages <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-controls">
+                <button class="hero-arrow-btn" id="heroPrevBtn" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+                <div class="hero-dots">
+                    <button class="hero-dot active" aria-label="Slide 1"></button>
+                    <button class="hero-dot" aria-label="Slide 2"></button>
+                    <button class="hero-dot" aria-label="Slide 3"></button>
+                </div>
+                <button class="hero-arrow-btn" id="heroNextBtn" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- SPECIALTY CARDS -->
+        <section class="section bg-alt">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-stethoscope"></i> Our Specialties</span>
+                    <h2 class="section-title">Comprehensive Cardiac Specializations</h2>
+                    <p class="section-desc">Our multidisciplinary team covers every aspect of cardiovascular care, from prevention to complex interventions.</p>
+                </div>
+                <div class="specialty-grid">
+                    <div class="specialty-card fade-up">
+                        <div class="specialty-img-wrap">
+                            <img src="assets/images/h2-spec-interventional.jpg" alt="Interventional Cardiology" class="specialty-img" loading="lazy">
+                        </div>
+                        <div class="specialty-content">
+                            <div class="specialty-icon"><i class="fas fa-syringe"></i></div>
+                            <h3>Interventional Cardiology</h3>
+                            <p>Minimally invasive catheter-based procedures for coronary artery disease and structural heart conditions.</p>
+                        </div>
+                    </div>
+                    <div class="specialty-card fade-up">
+                        <div class="specialty-img-wrap">
+                            <img src="assets/images/h2-spec-electrophysiology.jpg" alt="Electrophysiology" class="specialty-img" loading="lazy">
+                        </div>
+                        <div class="specialty-content">
+                            <div class="specialty-icon"><i class="fas fa-bolt"></i></div>
+                            <h3>Electrophysiology</h3>
+                            <p>Advanced diagnosis and treatment of heart rhythm disorders including ablation and pacemaker implantation.</p>
+                        </div>
+                    </div>
+                    <div class="specialty-card fade-up">
+                        <div class="specialty-img-wrap">
+                            <img src="assets/images/h2-spec-prevention.jpg" alt="Preventive Cardiology" class="specialty-img" loading="lazy">
+                        </div>
+                        <div class="specialty-content">
+                            <div class="specialty-icon"><i class="fas fa-shield-heart"></i></div>
+                            <h3>Preventive Cardiology</h3>
+                            <p>Risk assessment, lifestyle modification, and early detection programs to prevent cardiovascular disease.</p>
+                        </div>
+                    </div>
+                    <div class="specialty-card fade-up">
+                        <div class="specialty-img-wrap">
+                            <img src="assets/images/h2-spec-rehab.jpg" alt="Cardiac Rehabilitation" class="specialty-img" loading="lazy">
+                        </div>
+                        <div class="specialty-content">
+                            <div class="specialty-icon"><i class="fas fa-dumbbell"></i></div>
+                            <h3>Cardiac Rehabilitation</h3>
+                            <p>Supervised exercise programs and lifestyle counseling to aid recovery after cardiac events or surgery.</p>
+                        </div>
+                    </div>
+                    <div class="specialty-card fade-up">
+                        <div class="specialty-img-wrap">
+                            <img src="assets/images/h2-spec-vascular.jpg" alt="Vascular Surgery" class="specialty-img" loading="lazy">
+                        </div>
+                        <div class="specialty-content">
+                            <div class="specialty-icon"><i class="fas fa-lungs"></i></div>
+                            <h3>Vascular Surgery</h3>
+                            <p>Surgical and endovascular treatment of conditions prevent affecting blood vessels throughout the body.</p>
+                        </div>
+                    </div>
+                    <div class="specialty-card fade-up">
+                        <div class="specialty-img-wrap">
+                            <img src="assets/images/h2-spec-heart-failure.jpg" alt="Heart Failure Management" class="specialty-img" loading="lazy">
+                        </div>
+                        <div class="specialty-content">
+                            <div class="specialty-icon"><i class="fas fa-heart-crack"></i></div>
+                            <h3>Heart Failure Management</h3>
+                            <p>Comprehensive care programs for chronic heart failure, including advanced device therapies and transplant evaluation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNOLOGY SHOWCASE (ZIGZAG) -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-microchip"></i> Technology</span>
+                    <h2 class="section-title">State-of-the-Art Technology</h2>
+                    <p class="section-desc">We invest in the most advanced cardiac technology to ensure precise diagnostics and effective treatments.</p>
+                </div>
+                <div class="zigzag-item fade-up">
+                    <div>
+                        <img src="assets/images/h2-tech-lab.jpg" alt="Advanced Lab" class="zigzag-img">
+                    </div>
+                    <div class="zigzag-text">
+                        <h3>Advanced Cardiac Laboratory</h3>
+                        <p>Our fully equipped cardiac lab enables real-time electrophysiological mapping and minimally invasive diagnostic evaluations with unmatched sub-millimeter precision.</p>
+                        <p>Integrating artificial intelligence and high-fidelity hemodynamic telemetry, our specialists detect subtle microvascular disease and complex arrhythmias earlier than conventional tests allow.</p>
+                        <div class="zigzag-features">
+                            <div class="zigzag-feat"><i class="fas fa-check"></i> 3D High-Density Electroanatomical Cardiac Mapping</div>
+                            <div class="zigzag-feat"><i class="fas fa-check"></i> AI-Assisted Real-Time Diagnostic Rhythm Analytics</div>
+                            <div class="zigzag-feat"><i class="fas fa-check"></i> Multi-Lead Digital Hemodynamic Pressure Telemetry</div>
+                            <div class="zigzag-feat"><i class="fas fa-check"></i> Cryoablation & Radiofrequency Precision Catheters</div>
+                        </div>
+                        <div class="zigzag-tags">
+                            <span class="zigzag-tag"><i class="fas fa-heart-pulse"></i> Sub-Millimeter Accuracy</span>
+                            <span class="zigzag-tag alt"><i class="fas fa-microchip"></i> Real-Time AI Diagnostics</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="zigzag-item reverse fade-up">
+                    <div>
+                        <img src="assets/images/equipment-mri.jpg" alt="Cardiac MRI" class="zigzag-img">
+                    </div>
+                    <div class="zigzag-text">
+                        <h3>Cardiac MRI & Imaging Suite</h3>
+                        <p>High-resolution 3-Tesla cardiac MRI delivers radiation-free cross-sectional views of heart chamber anatomy, myocardial blood flow, and subtle tissue inflammation.</p>
+                        <p>Our spacious wide-bore imaging environment prioritizes patient comfort while generating clear tissue viability maps that pinpoint myocardial scar tissue, ischemia, and fibrosis.</p>
+                        <div class="zigzag-features">
+                            <div class="zigzag-feat"><i class="fas fa-check"></i> 3T Wide-Bore Multi-Sequence Cardiac MRI Scanner</div>
+                            <div class="zigzag-feat"><i class="fas fa-check"></i> Real-Time Cine Imaging & Myocardial Strain Analysis</div>
+                            <div class="zigzag-feat"><i class="fas fa-check"></i> Late Gadolinium Enhancement (LGE) Viability Imaging</div>
+                            <div class="zigzag-feat"><i class="fas fa-check"></i> 100% Non-Invasive, Zero Ionizing Radiation Exposure</div>
+                        </div>
+                        <div class="zigzag-tags">
+                            <span class="zigzag-tag"><i class="fas fa-gem"></i> 3-Tesla High Definition</span>
+                            <span class="zigzag-tag alt"><i class="fas fa-shield"></i> 100% Radiation-Free</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="zigzag-item fade-up">
+                    <div>
+                        <img src="assets/images/equipment-cath-lab.jpg" alt="Cath Lab" class="zigzag-img">
+                    </div>
+                    <div class="zigzag-text">
+                        <h3>Catheterization Laboratory</h3>
+                        <p>Our state-of-the-art cath labs are equipped for diagnostic and interventional procedures, including complex coronary stenting, structural heart repairs, and emergency coronary interventions.</p>
+                        <p>Operating 24/7 with rapid-response STEMI teams, our hybrid suites prioritize transradial artery access to minimize recovery discomfort, enhance safety, and support same-day post-procedure ambulation.</p>
+                        <div class="zigzag-features">
+                            <div class="zigzag-feat"><i class="fas fa-check"></i> Biplane Fluoroscopy Systems & Real-Time Cineangiography</div>
+                            <div class="zigzag-feat"><i class="fas fa-check"></i> Intravascular Ultrasound (IVUS) & Optical Coherence (OCT)</div>
+                            <div class="zigzag-feat"><i class="fas fa-check"></i> Fractional Flow Reserve (FFR) & Microvascular Resistance</div>
+                        </div>
+                        <div class="zigzag-tags">
+                            <span class="zigzag-tag"><i class="fas fa-bolt"></i> Door-to-Balloon &lt; 60 Min</span>
+                            <span class="zigzag-tag alt"><i class="fas fa-shield-halved"></i> 99.4% Procedure Success</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section class="section bg-alt">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-star"></i> Why CardioVita</span>
+                    <h2 class="section-title">Why Choose Us</h2>
+                    <p class="section-desc">What sets CardioVita apart is our unwavering commitment to excellence, innovation, and patient-centered care.</p>
+                </div>
+                <div class="why-grid">
+                    <div class="why-card fade-up">
+                        <div class="why-icon"><i class="fas fa-user-doctor"></i></div>
+                        <h3>Experienced Team</h3>
+                        <p>Our board-certified cardiologists bring decades of clinical and research experience from leading medical institutions.</p>
+                    </div>
+                    <div class="why-card fade-up">
+                        <div class="why-icon"><i class="fas fa-laptop-medical"></i></div>
+                        <h3>Advanced Technology</h3>
+                        <p>We deploy the latest cardiac imaging, diagnostic, and interventional technologies to deliver precise, effective treatments.</p>
+                    </div>
+                    <div class="why-card fade-up">
+                        <div class="why-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <h3>Compassionate Care</h3>
+                        <p>Every patient receives personalized attention, clear communication, and compassionate support journey.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE HEART AGE & VITALITY ASSESSMENT -->
+        <section class="section" id="heart-vitality-section">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-heart-pulse"></i> Interactive Assessment</span>
+                    <h2 class="section-title">Know Your Heart Age & Cardiovascular Vitality</h2>
+                    <p class="section-desc">Discover how your blood pressure, activity, and lifestyle impact your vascular elasticity compared to your biological age.</p>
+                </div>
+                <div class="vitality-calc-card fade-up">
+                    <div class="vitality-calc-grid">
+                        <!-- Input Parameters -->
+                        <div class="vitality-form-pane">
+                            <!-- Age Slider -->
+                            <div class="vitality-field-group">
+                                <div class="vitality-field-label">
+                                    <span><i class="fas fa-user-clock" style="margin-right:0.4rem;"></i> Biological Age</span>
+                                    <span class="vitality-val-badge" id="vitalityAgeVal">45 years</span>
+                                </div>
+                                <input type="range" class="vitality-slider" id="vitalityAgeSlider" min="20" max="85" value="45" step="1">
+                                <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted)">
+                                    <span>20 yrs</span>
+                                    <span>50 yrs</span>
+                                    <span>85 yrs</span>
+                                </div>
+                            </div>
+
+                            <!-- Systolic Blood Pressure -->
+                            <div class="vitality-field-group">
+                                <div class="vitality-field-label">
+                                    <span><i class="fas fa-gauge-high" style="margin-right:0.4rem;"></i> Systolic Blood Pressure</span>
+                                    <span class="vitality-val-badge" id="vitalityBpVal">120 mmHg</span>
+                                </div>
+                                <input type="range" class="vitality-slider" id="vitalityBpSlider" min="95" max="180" value="120" step="1">
+                                <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted)">
+                                    <span>Optimal (&lt;120)</span>
+                                    <span>Elevated (120-129)</span>
+                                    <span>High (130+)</span>
+                                </div>
+                            </div>
+
+                            <!-- Resting Heart Rate -->
+                            <div class="vitality-field-group">
+                                <div class="vitality-field-label">
+                                    <span><i class="fas fa-wave-square" style="margin-right:0.4rem;"></i> Resting Heart Rate</span>
+                                    <span class="vitality-val-badge" id="vitalityHrVal">70 BPM</span>
+                                </div>
+                                <input type="range" class="vitality-slider" id="vitalityHrSlider" min="50" max="105" value="70" step="1">
+                                <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted)">
+                                    <span>Athletic (50-60)</span>
+                                    <span>Normal (60-80)</span>
+                                    <span>Tachycardia (85+)</span>
+                                </div>
+                            </div>
+
+                            <!-- Weekly Activity Level -->
+                            <div class="vitality-field-group">
+                                <div class="vitality-field-label">
+                                    <span><i class="fas fa-person-running" style="margin-right:0.4rem;"></i> Weekly Aerobic Exercise</span>
+                                </div>
+                                <div class="vitality-segmented-pills" id="activityPills">
+                                    <button type="button" class="vitality-pill-btn" data-activity="sedentary">
+                                        <i class="fas fa-couch" style="margin-bottom:0.25rem;display:block;font-size:1rem;"></i> Sedentary
+                                    </button>
+                                    <button type="button" class="vitality-pill-btn active" data-activity="moderate">
+                                        <i class="fas fa-person-walking" style="margin-bottom:0.25rem;display:block;font-size:1rem;"></i> Moderate
+                                    </button>
+                                    <button type="button" class="vitality-pill-btn" data-activity="active">
+                                        <i class="fas fa-dumbbell" style="margin-bottom:0.25rem;display:block;font-size:1rem;"></i> Active (3+ hrs)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Lifestyle Factors -->
+                            <div class="vitality-field-group">
+                                <div class="vitality-field-label">
+                                    <span><i class="fas fa-notes-medical" style="margin-right:0.4rem;"></i> Risk & Lifestyle Factors</span>
+                                </div>
+                                <div class="vitality-check-row">
+                                    <label class="vitality-check-label">
+                                        <input type="checkbox" id="vitalityNonSmoker" checked>
+                                        <span>Non-Smoker</span>
+                                    </label>
+                                    <label class="vitality-check-label">
+                                        <input type="checkbox" id="vitalityDiet" checked>
+                                        <span>Heart-Healthy Diet</span>
+                                    </label>
+                                    <label class="vitality-check-label">
+                                        <input type="checkbox" id="vitalityFamilyHistory">
+                                        <span>Family History</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Calculated Results Dashboard -->
+                        <div class="vitality-result-pane">
+                            <div>
+                                <span class="badge" style="background:rgba(56,189,248,0.12);color:#0284C7;border:1px solid rgba(56,189,248,0.3);margin-bottom:1rem;display:inline-flex;">
+                                    <i class="fas fa-microchip" style="margin-right:0.35rem;"></i> Clinical Vitality Algorithm
+                                </span>
+                                
+                                <div class="vitality-gauge-wrap">
+                                    <svg class="vitality-svg-ring" viewBox="0 0 160 160">
+                                        <circle class="vitality-ring-bg" cx="80" cy="80" r="70"></circle>
+                                        <circle class="vitality-ring-fill" id="vitalityRingFill" cx="80" cy="80" r="70"></circle>
+                                    </svg>
+                                    <div class="vitality-gauge-center">
+                                        <span class="vitality-score-num" id="vitalityScoreNum">88</span>
+                                        <span class="vitality-score-lbl">Vitality Index</span>
+                                    </div>
+                                </div>
+
+                                <div class="vitality-delta-badge optimal" id="vitalityDeltaBadge">
+                                    <i class="fas fa-shield-heart"></i>
+                                    <span id="vitalityDeltaText">Heart Age: 42 yrs • 3 yrs younger</span>
+                                </div>
+
+                                <p class="vitality-status-desc" id="vitalityStatusDesc">
+                                    Your vascular compliance and resting hemodynamics indicate strong cardiovascular resilience.
+                                </p>
+                            </div>
+
+                            <div class="vitality-action-btns">
+                                <a href="contact.html" class="btn btn-primary">
+                                    <i class="fas fa-calendar-check"></i> Book In-Depth Screening
+                                </a>
+                                <a href="services.html" class="btn btn-outline">
+                                    <i class="fas fa-stethoscope"></i> View Diagnostic Capabilities
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PATIENT JOURNEY TIMELINE -->
+        <section class="section journey-section">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-route"></i> Your Journey</span>
+                    <h2 class="section-title">The Patient Experience</h2>
+                    <p class="section-desc">From your first call to long-term follow-up, here's what your CardioVita care journey looks like.</p>
+                </div>
+                <div class="journey-timeline">
+                    <div class="journey-step fade-up">
+                        <div class="journey-num">1</div>
+                        <div class="journey-step-content">
+                            <h4>Initial Consultation</h4>
+                            <p>Meet with one of our specialists for a thorough evaluation of your cardiac health, medical history, and risk factors. We listen carefully to understand your concerns.</p>
+                        </div>
+                    </div>
+                    <div class="journey-step fade-up">
+                        <div class="journey-num">2</div>
+                        <div class="journey-step-content">
+                            <h4>Diagnostic Testing</h4>
+                            <p>Based on your consultation, we may recommend advanced diagnostics such as ECG, echocardiogram, stress test, or cardiac MRI for a complete picture of your heart health.</p>
+                        </div>
+                    </div>
+                    <div class="journey-step fade-up">
+                        <div class="journey-num">3</div>
+                        <div class="journey-step-content">
+                            <h4>Treatment Planning</h4>
+                            <p>Your cardiologist develops a personalized treatment plan — whether it's lifestyle modifications, medication management, or an interventional procedure — tailored to your specific needs.</p>
+                        </div>
+                    </div>
+                    <div class="journey-step fade-up">
+                        <div class="journey-num">4</div>
+                        <div class="journey-step-content">
+                            <h4>Recovery & Follow-Up</h4>
+                            <p>Ongoing monitoring, cardiac rehabilitation, and regular follow-up appointments ensure your continued progress and long-term heart health.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AWARDS & RECOGNITION -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-trophy"></i> Recognition</span>
+                    <h2 class="section-title">Awards & Recognition</h2>
+                    <p class="section-desc">Our commitment to excellence has been recognized by leading healthcare organizations worldwide.</p>
+                </div>
+                <div class="fade-up" style="text-align:center;margin-bottom:1.5rem">
+                    <img src="assets/images/h2-award.jpg" alt="Awards" style="width:100%;max-width:700px;height:300px;object-fit:cover;border-radius:var(--radius-lg);margin:0 auto">
+                </div>
+                <div class="awards-badges fade-up">
+                    <div class="award-badge">
+                        <i class="fas fa-award"></i>
+                        <h4>Best Cardiac Center</h4>
+                        <p>National Healthcare Awards 2023</p>
+                    </div>
+                    <div class="award-badge">
+                        <i class="fas fa-star"></i>
+                        <h4>Top 10 Heart Hospital</h4>
+                        <p>US News & World Report</p>
+                    </div>
+                    <div class="award-badge">
+                        <i class="fas fa-certificate"></i>
+                        <h4>Excellence in Research</h4>
+                        <p>American Heart Association</p>
+                    </div>
+                    <div class="award-badge">
+                        <i class="fas fa-medal"></i>
+                        <h4>Patient Safety Award</h4>
+                        <p>Healthgrades 2024</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOCTOR SPOTLIGHT -->
+        <section class="section bg-alt">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-user-md"></i> Our Experts</span>
+                    <h2 class="section-title">Doctor Spotlight</h2>
+                    <p class="section-desc">Meet the renowned cardiologists leading our commitment to exceptional patient care and medical innovation.</p>
+                </div>
+                <div class="spotlight-grid fade-up">
+                    <div class="spotlight-card">
+                        <img src="assets/images/h2-consultation.jpg" alt="Consultation">
+                        <div class="spotlight-caption">
+                            <h3>Personalized Consultations</h3>
+                            <p>One-on-one sessions with leading cardiologists for tailored treatment strategies and comprehensive cardiac evaluations.</p>
+                        </div>
+                    </div>
+                    <div class="spotlight-card">
+                        <img src="assets/images/h2-research.jpg" alt="Research">
+                        <div class="spotlight-caption">
+                            <h3>Pioneering Research</h3>
+                            <p>Our team actively contributes to global cardiovascular research, clinical trials, and development of innovative therapies.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-comments"></i> Patient Stories</span>
+                    <h2 class="section-title">Voices of Our Patients</h2>
+                    <p class="section-desc">Hear from real patients who have experienced the CardioVita difference in their cardiac care journey.</p>
+                </div>
+                <div class="h2-testimonial-grid">
+                    <div class="h2-testimonial fade-up">
+                        <div class="h2-quote-mark">"</div>
+                        <p>The team at CardioVita didn't just treat my condition — they educated me about my heart health and empowered me to make lasting lifestyle changes in the cardiac care journey.</p>
+                        <div class="h2-testimonial-author">
+                            <img src="assets/images/h2-testimonial-1.jpg" alt="James P." class="h2-testimonial-avatar">
+                            <div class="h2-testimonial-info">
+                                <h4>James P.</h4>
+                                <span>Coronary Artery Disease</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h2-testimonial fade-up">
+                        <div class="h2-quote-mark">"</div>
+                        <p>After being told I needed open-heart surgery elsewhere, CardioVita's interventional team performed a minimally invasive procedure instead. I was back home in 48 hours.</p>
+                        <div class="h2-testimonial-author">
+                            <img src="assets/images/h2-testimonial-2.jpg" alt="Linda M." class="h2-testimonial-avatar">
+                            <div class="h2-testimonial-info">
+                                <h4>Linda M.</h4>
+                                <span>Valve Replacement</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h2-testimonial fade-up">
+                        <div class="h2-quote-mark">"</div>
+                        <p>The cardiac rehabilitation program was life-changing. The staff was supportive, the exercises were progressive, and the results were beyond what I expected for my recovery.</p>
+                        <div class="h2-testimonial-author">
+                            <img src="assets/images/h2-testimonial-3.jpg" alt="Robert K." class="h2-testimonial-avatar">
+                            <div class="h2-testimonial-info">
+                                <h4>Robert K.</h4>
+                                <span>Cardiac Rehabilitation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARDIAC CARE FAQS & PATIENT GUIDE -->
+        <section class="h2-faq-section" id="faq-section">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-circle-question"></i> Patient Guidance</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-desc">Expert answers on appointment preparation, diagnostic procedures, telemetry monitoring, and accepted insurance plans.</p>
+                </div>
+
+                <!-- Filter Category Tabs -->
+                <div class="h2-faq-filter-wrap fade-up">
+                    <button type="button" class="h2-faq-tab-btn active" data-filter="all">
+                        <i class="fas fa-list-ul"></i> All Questions
+                    </button>
+                    <button type="button" class="h2-faq-tab-btn" data-filter="consult">
+                        <i class="fas fa-user-doctor"></i> Consultations
+                    </button>
+                    <button type="button" class="h2-faq-tab-btn" data-filter="tests">
+                        <i class="fas fa-heart-pulse"></i> Diagnostic Tests
+                    </button>
+                    <button type="button" class="h2-faq-tab-btn" data-filter="insurance">
+                        <i class="fas fa-file-invoice-dollar"></i> Insurance & Billing
+                    </button>
+                </div>
+
+                <div class="h2-faq-layout">
+                    <!-- FAQ Accordion List -->
+                    <div class="h2-faq-list">
+                        <!-- Q1 -->
+                        <div class="h2-faq-card active fade-up" data-category="consult">
+                            <button type="button" class="h2-faq-header" aria-expanded="true">
+                                <span class="h2-faq-question-text">
+                                    <i class="fas fa-clipboard-check"></i> How should I prepare for my first cardiology consultation?
+                                </span>
+                                <span class="h2-faq-icon"><i class="fas fa-chevron-down"></i></span>
+                            </button>
+                            <div class="h2-faq-body">
+                                Please bring a complete list of your current prescription medications, recent lab reports or ECG records, and your insurance card. We recommend wearing comfortable two-piece clothing, as a baseline 12-lead resting ECG and vital evaluation are performed during your initial examination.
+                            </div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="h2-faq-card fade-up" data-category="tests">
+                            <button type="button" class="h2-faq-header" aria-expanded="false">
+                                <span class="h2-faq-question-text">
+                                    <i class="fas fa-wave-square"></i> What is the difference between an Echocardiogram and an ECG?
+                                </span>
+                                <span class="h2-faq-icon"><i class="fas fa-chevron-down"></i></span>
+                            </button>
+                            <div class="h2-faq-body">
+                                An ECG records the electrical conduction and rhythm signals of your heart using skin sensors. An Echocardiogram uses ultrasound soundwaves to create high-resolution real-time video imaging of your heart valves, wall motion, and blood ejection fraction. Both are non-invasive and painless.
+                            </div>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="h2-faq-card fade-up" data-category="insurance">
+                            <button type="button" class="h2-faq-header" aria-expanded="false">
+                                <span class="h2-faq-question-text">
+                                    <i class="fas fa-shield-halved"></i> Do you accept Medicare, Medicaid, and private commercial insurance?
+                                </span>
+                                <span class="h2-faq-icon"><i class="fas fa-chevron-down"></i></span>
+                            </button>
+                            <div class="h2-faq-body">
+                                Yes. CardioVita is in-network with all major national health insurance providers, including Medicare, BlueCross BlueShield, Aetna, Cigna, and UnitedHealthcare. Our patient financial advocates handle prior-authorization paperwork to ensure transparent coverage.
+                            </div>
+                        </div>
+
+                        <!-- Q4 -->
+                        <div class="h2-faq-card fade-up" data-category="consult">
+                            <button type="button" class="h2-faq-header" aria-expanded="false">
+                                <span class="h2-faq-question-text">
+                                    <i class="fas fa-truck-medical"></i> When should I seek urgent same-day evaluation versus calling 911?
+                                </span>
+                                <span class="h2-faq-icon"><i class="fas fa-chevron-down"></i></span>
+                            </button>
+                            <div class="h2-faq-body">
+                                If you experience crushing chest pain radiating to your jaw or left arm, severe shortness of breath, or sudden loss of consciousness, call 911 immediately. For new-onset fluttering palpitations, mild exertional shortness of breath, or borderline blood pressure spikes, our Same-Day Urgent Clinic provides rapid on-site diagnosis.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Concierge Help Sidebar Card -->
+                    <div class="h2-concierge-card fade-up">
+                        <div class="h2-concierge-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Have a Clinical Question?</h3>
+                        <p>Speak directly with our dedicated cardiac triage nurses. We're here to guide your diagnostic preparation and scheduling.</p>
+                        <div class="h2-concierge-phone">
+                            <i class="fas fa-phone-volume"></i>
+                            <div>
+                                <div>Direct Cardiac Nurse Line</div>
+                                <strong>(555) 234-CARDIO</strong>
+                            </div>
+                        </div>
+                        <a href="contact.html" class="btn btn-primary" style="justify-content:center;font-weight:600;width:100%;max-width:300px;margin:0 auto;">
+                            <i class="fas fa-calendar-plus"></i> Request Priority Call
+                        </a>
+                        <div class="h2-concierge-hours">
+                            <i class="fas fa-clock" style="margin-right:0.35rem;"></i> Mon – Sat: 8:00 AM – 7:00 PM EST<br>
+                            <span style="font-weight:600;"><i class="fas fa-circle" style="font-size:0.5rem;margin-right:0.35rem;vertical-align:middle;"></i> 24/7 Rapid Emergency Response Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER CTA -->
+        <section class="newsletter-modern-section">
+            <div class="container">
+                <div class="newsletter-modern-card fade-up">
+                    <div class="newsletter-split-grid">
+                        <div class="newsletter-image-col">
+                            <img src="assets/images/h2-newsletter.jpg" alt="Cardiology Wellness Consultation" class="newsletter-col-img" loading="lazy">
+                            <div class="newsletter-img-badge">
+                                <div class="newsletter-badge-icon">
+                                    <i class="fa-solid fa-heart-pulse"></i>
+                                </div>
+                                <div>
+                                    <strong>Weekly Heart Tips</strong>
+                                    <span>Curated by Specialists</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="newsletter-content-col">
+                            <div class="cta-normal-badge" style="margin-bottom:1.25rem;">
+                                <i class="fa-solid fa-envelope-open-text"></i> CardioVita Wellness Digest
+                            </div>
+                            <h2 class="newsletter-title">Stay Heart-Smart</h2>
+                            <p class="newsletter-desc">Subscribe to our monthly newsletter for the latest breakthroughs in cardiovascular medicine, actionable heart nutrition tips, exercise guides, and exclusive clinic updates from our cardiologists.</p>
+                            
+                            <form class="newsletter-modern-form" onsubmit="event.preventDefault();alert('Thank you! You are now subscribed to CardioVita Heart-Smart updates.');this.reset();">
+                                <div class="newsletter-input-group">
+                                    <input type="email" class="newsletter-modern-input" placeholder="Enter your email address..." aria-label="Email address" required>
+                                    <i class="fa-solid fa-envelope newsletter-field-icon"></i>
+                                </div>
+                                <button type="submit" class="newsletter-submit-btn">
+                                    <span>Subscribe</span> <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </form>
+
+                            <div class="newsletter-trust-tags">
+                                <span><i class="fa-solid fa-circle-check"></i> Free Monthly Insights</span>
+                                <span><i class="fa-solid fa-circle-check"></i> No Spam Guarantee</span>
+                                <span><i class="fa-solid fa-circle-check"></i> Unsubscribe Anytime</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+    <script>
+    // ═════════════════════════════════════════════════════════════
+    // SECTION 1: HEART AGE & CARDIOVASCULAR VITALITY CALCULATOR
+    // ═════════════════════════════════════════════════════════════
+    (function initVitalityCalculator() {
+        const ageSlider = document.getElementById('vitalityAgeSlider');
+        const bpSlider = document.getElementById('vitalityBpSlider');
+        const hrSlider = document.getElementById('vitalityHrSlider');
+        const ageVal = document.getElementById('vitalityAgeVal');
+        const bpVal = document.getElementById('vitalityBpVal');
+        const hrVal = document.getElementById('vitalityHrVal');
+        const activityBtns = document.querySelectorAll('#activityPills .vitality-pill-btn');
+        const nonSmokerCheck = document.getElementById('vitalityNonSmoker');
+        const dietCheck = document.getElementById('vitalityDiet');
+        const familyHistoryCheck = document.getElementById('vitalityFamilyHistory');
+        const scoreNum = document.getElementById('vitalityScoreNum');
+        const ringFill = document.getElementById('vitalityRingFill');
+        const deltaBadge = document.getElementById('vitalityDeltaBadge');
+        const deltaText = document.getElementById('vitalityDeltaText');
+        const statusDesc = document.getElementById('vitalityStatusDesc');
+
+        if (!ageSlider || !bpSlider || !hrSlider) return;
+
+        let selectedActivity = 'moderate';
+
+        activityBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                activityBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectedActivity = btn.dataset.activity || 'moderate';
+                calculateVitality();
+            });
+        });
+
+        function calculateVitality() {
+            const bioAge = parseInt(ageSlider.value, 10);
+            const sysBp = parseInt(bpSlider.value, 10);
+            const restHr = parseInt(hrSlider.value, 10);
+            const isNonSmoker = nonSmokerCheck ? nonSmokerCheck.checked : true;
+            const hasGoodDiet = dietCheck ? dietCheck.checked : true;
+            const hasFamilyHist = familyHistoryCheck ? familyHistoryCheck.checked : false;
+
+            if (ageVal) ageVal.textContent = `${bioAge} years`;
+            if (bpVal) bpVal.textContent = `${sysBp} mmHg`;
+            if (hrVal) hrVal.textContent = `${restHr} BPM`;
+
+            // Calculate Heart Age delta
+            let delta = 0;
+            // Blood pressure
+            if (sysBp < 120) delta -= 2;
+            else if (sysBp >= 120 && sysBp < 130) delta += 0;
+            else if (sysBp >= 130 && sysBp < 140) delta += 2;
+            else if (sysBp >= 140 && sysBp < 160) delta += 5;
+            else if (sysBp >= 160) delta += 8;
+
+            // Resting Heart Rate
+            if (restHr < 60) delta -= 1;
+            else if (restHr >= 60 && restHr <= 75) delta += 0;
+            else if (restHr > 75 && restHr <= 85) delta += 2;
+            else if (restHr > 85) delta += 4;
+
+            // Activity
+            if (selectedActivity === 'sedentary') delta += 3;
+            else if (selectedActivity === 'moderate') delta -= 1;
+            else if (selectedActivity === 'intense') delta -= 3;
+
+            // Lifestyle
+            if (!isNonSmoker) delta += 6;
+            if (hasGoodDiet) delta -= 2;
+            if (hasFamilyHist) delta += 2;
+
+            const heartAge = Math.max(18, Math.min(95, bioAge + delta));
+            const netDelta = heartAge - bioAge;
+
+            // Vitality Index (0 - 100)
+            let baseScore = 96;
+            if (sysBp >= 120) baseScore -= (sysBp - 120) * 0.45;
+            if (restHr > 72) baseScore -= (restHr - 72) * 0.4;
+            if (selectedActivity === 'sedentary') baseScore -= 12;
+            else if (selectedActivity === 'intense') baseScore += 4;
+            if (!isNonSmoker) baseScore -= 18;
+            if (!hasGoodDiet) baseScore -= 8;
+            if (hasFamilyHist) baseScore -= 6;
+
+            const finalScore = Math.max(35, Math.min(99, Math.round(baseScore)));
+
+            // Update UI elements
+            if (scoreNum) scoreNum.textContent = finalScore;
+
+            // SVG ring animation: perimeter 2 * PI * 70 = ~440
+            const circumference = 440;
+            const strokeOffset = circumference * (1 - (finalScore / 100));
+            if (ringFill) {
+                ringFill.style.strokeDashoffset = strokeOffset;
+                if (finalScore >= 80) ringFill.style.stroke = '#10B981';
+                else if (finalScore >= 65) ringFill.style.stroke = '#F59E0B';
+                else ringFill.style.stroke = '#EF4444';
+            }
+
+            // Delta Badge and Text
+            if (deltaBadge && deltaText) {
+                if (netDelta < 0) {
+                    deltaBadge.className = 'vitality-delta-badge optimal';
+                    deltaBadge.innerHTML = `<i class="fas fa-shield-heart"></i> <span id="vitalityDeltaText">Heart Age: ${heartAge} yrs &bull; ${Math.abs(netDelta)} yrs younger</span>`;
+                } else if (netDelta === 0) {
+                    deltaBadge.className = 'vitality-delta-badge optimal';
+                    deltaBadge.innerHTML = `<i class="fas fa-scale-balanced"></i> <span id="vitalityDeltaText">Heart Age: ${heartAge} yrs &bull; Matches biological age</span>`;
+                } else if (netDelta <= 4) {
+                    deltaBadge.className = 'vitality-delta-badge elevated';
+                    deltaBadge.innerHTML = `<i class="fas fa-triangle-exclamation"></i> <span id="vitalityDeltaText">Heart Age: ${heartAge} yrs &bull; +${netDelta} yrs elevated</span>`;
+                } else {
+                    deltaBadge.className = 'vitality-delta-badge action';
+                    deltaBadge.innerHTML = `<i class="fas fa-circle-exclamation"></i> <span id="vitalityDeltaText">Heart Age: ${heartAge} yrs &bull; +${netDelta} yrs accelerated</span>`;
+                }
+            }
+
+            // Status message description
+            if (statusDesc) {
+                if (finalScore >= 85) {
+                    statusDesc.textContent = 'Your vascular compliance and resting hemodynamics indicate strong cardiovascular resilience and youthful arterial elasticity.';
+                } else if (finalScore >= 70) {
+                    statusDesc.textContent = 'Moderate cardiovascular reserve with mild arterial load. Targeted dietary refinement and aerobic conditioning can optimize your vascular age.';
+                } else {
+                    statusDesc.textContent = 'Elevated cardiovascular stress detected. We recommend an in-depth clinical consultation with our board-certified cardiologists.';
+                }
+            }
+        }
+
+        [ageSlider, bpSlider, hrSlider].forEach(slider => {
+            slider.addEventListener('input', calculateVitality);
+        });
+
+        if (nonSmokerCheck) nonSmokerCheck.addEventListener('change', calculateVitality);
+        if (dietCheck) dietCheck.addEventListener('change', calculateVitality);
+        if (familyHistoryCheck) familyHistoryCheck.addEventListener('change', calculateVitality);
+
+        calculateVitality();
+    })();
+
+    // ═════════════════════════════════════════════════════════════
+    // SECTION 2: CARDIOVASCULAR CARE FAQS & PATIENT GUIDE
+    // ═════════════════════════════════════════════════════════════
+    (function initFaqAccordion() {
+        const tabBtns = document.querySelectorAll('.h2-faq-tab-btn');
+        const faqCards = document.querySelectorAll('.h2-faq-card');
+
+        // Tab Filtering
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter || 'all';
+
+                faqCards.forEach(card => {
+                    const category = card.dataset.category;
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Accordion Toggle
+        faqCards.forEach(card => {
+            const header = card.querySelector('.h2-faq-header');
+            if (!header) return;
+
+            header.addEventListener('click', () => {
+                const isOpen = card.classList.contains('active');
+
+                // Close other open cards for clean single-accordion UX
+                faqCards.forEach(c => {
+                    c.classList.remove('active');
+                    const h = c.querySelector('.h2-faq-header');
+                    if (h) h.setAttribute('aria-expanded', 'false');
+                });
+
+                if (!isOpen) {
+                    card.classList.add('active');
+                    header.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+    })();
+    </script>
+
+</body>
+</html>

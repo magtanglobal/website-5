@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>
+      try{if(localStorage.getItem('cv-dark')==='1')document.documentElement.classList.add('dark');if(localStorage.getItem('cv-rtl')==='1')document.documentElement.setAttribute('dir','rtl');}catch(e){}
+    </script>
+    <title>CardioVita — Expert Heart Care & Cardiology</title>
+    <style>
+        .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+        .service-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all var(--transition-normal)}
+        .service-card:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:var(--shadow-md)}
+        .service-card-img{width:100%;height:220px;object-fit:cover;object-position:center 20%}
+        .service-card-body{padding:1.25rem}
+        .service-card-icon{width:44px;height:44px;border-radius:var(--radius-sm);background:var(--bg-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text);font-size:1.1rem;margin-bottom:.75rem}
+        .service-card-body h3{font-size:1.1rem;margin-bottom:.4rem}
+        .service-card-body p{font-size:.875rem;margin-bottom:.75rem}
+        .service-card-link{font-size:.84375rem;font-weight:600;color:var(--primary);display:inline-flex;align-items:center;gap:.35rem}
+        .about-split{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:stretch}
+        .about-img-wrap{display:flex;height:100%}
+        .about-img{border-radius:var(--radius-lg);width:100%;height:100%;min-height:510px;object-fit:cover;box-shadow:var(--shadow-md)}
+        .about-features{display:flex;flex-direction:column;gap:1rem;margin:1.5rem 0}
+        .about-feat{display:flex;align-items:flex-start;gap:.75rem}
+        .about-feat-icon{width:36px;height:36px;border-radius:50%;background:var(--bg-alt);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text);font-size:.9rem;flex-shrink:0}
+        .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative}
+        .process-card{text-align:center;position:relative}
+        .process-num{width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;font-size:1.1rem;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto .75rem}
+        .process-img{width:100%;height:175px;object-fit:cover;border-radius:var(--radius-md);margin-bottom:.75rem}
+        .process-card h4{font-size:1rem;margin-bottom:.35rem}
+        .process-card p{font-size:.84375rem}
+        .stats-section{position:relative;background-size:cover;background-position:center;padding:4rem 0}
+        .stats-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(230, 28, 28,.94) 0%,rgba(185, 28, 28,.92) 45%,rgba(74, 7, 16,.96) 100%)}
+        html.dark .stats-overlay,:root.dark .stats-overlay{background:linear-gradient(135deg,rgba(185, 28, 28,.90) 0%,rgba(92, 13, 23,.94) 45%,rgba(15, 17, 23,.98) 100%)}
+        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative;z-index:2;text-align:center;color:#fff}
+        .stat-value{font-size:2.5rem;font-weight:600;margin-bottom:.25rem}
+        .stat-label{font-size:.9375rem;font-weight:450;opacity:.9}
+        .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+        .testimonial-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;transition:all var(--transition-normal)}
+        .testimonial-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md)}
+        .testimonial-stars{color:var(--text-muted);font-size:.875rem;margin-bottom:.75rem}
+        .testimonial-text{font-size:.9375rem;font-weight:400;color:var(--text-light);line-height:1.65;margin-bottom:1.25rem;font-style:italic}
+        .testimonial-author{display:flex;align-items:center;gap:.75rem}
+        .testimonial-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover}
+        .testimonial-info h4{font-size:.9375rem;margin-bottom:.15rem}
+        .testimonial-info p{font-size:.8125rem;color:var(--text-muted)}
+        .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+        .blog-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all var(--transition-normal)}
+        .blog-card:hover{border-color:var(--primary);transform:translateY(-4px);box-shadow:var(--shadow-md)}
+        .blog-card-img{width:100%;height:200px;object-fit:cover}
+        .blog-card-body{padding:1.25rem}
+        .blog-meta{display:flex;align-items:center;gap:.75rem;margin-bottom:.6rem;font-size:.8125rem}
+        .blog-category{background:rgba(230, 28, 28,.08);color:var(--primary);padding:.2rem .6rem;border-radius:var(--radius-full);font-weight:600;font-size:.75rem}
+        .blog-date{color:var(--text-muted);font-weight:400}
+        .blog-card-body h3{font-size:1.05rem;margin-bottom:.4rem}
+        .blog-card-body>p{font-size:.875rem;margin-bottom:.75rem}
+        @media (max-width: 1024px) {
+            .service-grid, .process-grid, .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .service-card-img { height: 260px; object-position: center 20%; }
+            .process-img { height: 260px; }
+            .about-split {
+                grid-template-columns: 1.05fr 1fr;
+                gap: 2rem;
+                align-items: stretch;
+            }
+            .about-img { height: 100%; min-height: 460px; }
+            .testimonial-grid, .blog-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .testimonial-grid .testimonial-card:nth-child(3),
+            .testimonial-grid .testimonial-card:nth-child(3):last-child,
+            .blog-grid .blog-card:nth-child(3),
+            .blog-grid .blog-card:nth-child(3):last-child {
+                grid-column: 1 / -1 !important;
+                max-width: calc(50% - 0.75rem) !important;
+                margin: 0 auto !important;
+                justify-self: center !important;
+                width: 100% !important;
+            }
+        }
+        @media (max-width: 768px) {
+            .testimonial-grid, .blog-grid { grid-template-columns: 1fr; }
+            .service-card-img { height: 220px; object-position: center 18%; }
+            .blog-card-img { height: 260px; object-position: center 20%; }
+            .process-img { height: 220px; }
+            .testimonial-grid .testimonial-card:nth-child(3),
+            .testimonial-grid .testimonial-card:nth-child(3):last-child,
+            .blog-grid .blog-card:nth-child(3),
+            .blog-grid .blog-card:nth-child(3):last-child {
+                grid-column: auto !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                justify-self: auto !important;
+            }
+            .about-split {
+                grid-template-columns: 1fr;
+                gap: 1.75rem;
+            }
+            .about-split > div:last-child {
+                max-width: 100%;
+                padding: 0 0.5rem;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .about-split .section-tag { margin: 0 auto 0.75rem; }
+            .about-split .section-title { text-align: center; }
+            .about-split .section-desc { text-align: center; margin-left: auto; margin-right: auto; }
+            .about-split .about-features {
+                text-align: left;
+                max-width: 100%;
+                margin: 1.25rem auto;
+            }
+            .about-split .btn { margin: 0 auto; }
+            .about-img { height: 280px; min-height: auto; }
+        }
+        @media (max-width: 576px) {
+            .service-grid { grid-template-columns: 1fr; }
+            .service-card-img { height: 260px; }
+        }
+        @media (max-width: 480px) {
+            .service-card-img { height: 240px; }
+            .blog-card-img { height: 210px; }
+            .process-img { height: 180px; }
+        }
+        @media (max-width: 360px) {
+            .process-grid, .stats-grid { grid-template-columns: 1fr; }
+            .process-img { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-placeholder"></div>
+    <main>
+
+        <!-- SPLIT HERO -->
+        <section class="section hero-cardiac-section">
+            <div class="container">
+                <div class="h2-hero">
+                    <div class="h2-hero-text fade-up">
+                        <span class="badge badge-primary"><span class="hero-badge-pulse"></span> <i class="fas fa-heart-pulse"></i> #1 Rated Cardiac Center</span>
+                        <h1>Your Heart Deserves<br><span class="hero-gradient-text">World-Class Care</span></h1>
+                        <p>World-class cardiology services with compassionate, patient-centered care. From preventative screenings and real-time hemodynamic monitoring to advanced interventional procedures, we protect every beat.</p>
+                        <div class="hero-btn-group">
+                            <a href="contact.html" class="btn btn-primary btn-lg"><i class="fas fa-calendar-check"></i> Book Consultation</a>
+                            <a href="services.html" class="btn btn-outline btn-lg"><i class="fas fa-stethoscope"></i> Our Services</a>
+                        </div>
+                        <div class="hero-trust-bar">
+                            <div class="hero-trust-item"><i class="fas fa-shield-halved"></i> JCI Accredited Hospital</div>
+                            <div class="hero-trust-item"><i class="fas fa-user-doctor"></i> 25+ Board Specialists</div>
+                            <div class="hero-trust-item"><i class="fas fa-award"></i> 99.4% Procedure Success</div>
+                        </div>
+                    </div>
+                    <div class="h2-hero-visual-wrap" id="cardiacHeroVisual">
+                        <div class="cardiac-hero-card" id="cardiacHeroCard">
+                            <canvas id="cardiacAnimatedBgCanvas" class="cardiac-animated-bg-canvas"></canvas>
+                            <div class="cardiac-grid-bg"></div>
+
+                            <!-- Top Telemetry Header -->
+                            <div class="cardiac-top-hud">
+                                <div class="rhythm-toggle-group">
+                                    <button type="button" class="rhythm-pill-btn" data-bpm="60">Rest 60</button>
+                                    <button type="button" class="rhythm-pill-btn active" data-bpm="72">Normal 72</button>
+                                    <button type="button" class="rhythm-pill-btn" data-bpm="96">Active 96</button>
+                                </div>
+                                <div class="cardiac-live-badge">
+                                    <span class="live-beacon-dot"></span>
+                                    <span id="liveBpmText">72 BPM</span>
+                                    <span class="live-nsr-tag">| NSR</span>
+                                </div>
+                            </div>
+
+                            <!-- Center Stage: Realistic 3D Anatomical Heart -->
+                            <div class="cardiac-center-stage">
+                                <div class="realistic-heart-wrap" id="realisticHeartWrap" title="Physiological Human Heart Model - Click to pulse">
+                                    <img src="assets/images/realistic-anatomical-heart.png" alt="Realistic Anatomical Human Heart" class="realistic-heart-img" id="realisticHeartImg">
+                                </div>
+                            </div>
+
+                            <!-- Bottom Lead II ECG Telemetry Monitor -->
+                            <div class="cardiac-bottom-hud">
+                                <div class="ecg-hud-header">
+                                    <span><i class="fas fa-heart-pulse"></i> LEAD II TELEMETRY</span>
+                                    <span class="ecg-sync-tag">&bull; REALTIME SYNC</span>
+                                </div>
+                                <div class="ecg-canvas-wrap">
+                                    <canvas id="cardiacWaveCanvas" width="460" height="48"></canvas>
+                                </div>
+                                <div class="cardiac-telemetry-metrics">
+                                    <div class="telemetry-mini-cell">
+                                        Cardiac Output: <span class="telemetry-mini-val">5.2 L/m</span>
+                                    </div>
+                                    <div class="telemetry-mini-cell">
+                                        Vascular Flow: <span class="telemetry-mini-val">99.4%</span>
+                                    </div>
+                                    <div class="telemetry-mini-cell">
+                                        Ejection Fraction: <span class="telemetry-mini-val ef-val">65%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATISTICS COUNTER -->
+        <section class="stats-section" style="background-image:url('assets/images/cardiac-cells-bg.jpg')">
+            <div class="stats-overlay"></div>
+            <div class="container">
+                <div class="stats-grid fade-up">
+                    <div>
+                        <div class="stat-value" data-count="25" data-suffix="+">0</div>
+                        <div class="stat-label">Years of Experience</div>
+                    </div>
+                    <div>
+                        <div class="stat-value" data-count="50000" data-suffix="+">0</div>
+                        <div class="stat-label">Patients Treated</div>
+                    </div>
+                    <div>
+                        <div class="stat-value" data-count="15" data-suffix="+">0</div>
+                        <div class="stat-label">Expert Cardiologists</div>
+                    </div>
+                    <div>
+                        <div class="stat-value" data-count="98" data-suffix="%">0</div>
+                        <div class="stat-label">Patient Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES GRID -->
+        <section class="section bg-alt">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-heartbeat"></i> Our Services</span>
+                    <h2 class="section-title">Comprehensive Heart Care Services</h2>
+                    <p class="section-desc">From routine checkups to complex interventions, our expert team provides complete cardiovascular care for every stage of life.</p>
+                </div>
+                <div class="service-grid">
+                    <div class="service-card fade-up">
+                        <img src="assets/images/service-ecg.jpg" alt="ECG Monitoring" class="service-card-img">
+                        <div class="service-card-body">
+                            <div class="service-card-icon"><i class="fas fa-wave-square"></i></div>
+                            <h3>ECG & Monitoring</h3>
+                            <p>Continuous cardiac monitoring and electrocardiogram services for accurate heart analysis.</p>
+                            <a href="services.html" class="service-card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="service-card fade-up">
+                        <img src="assets/images/service-echo.jpg" alt="Echocardiography" class="service-card-img">
+                        <div class="service-card-body">
+                            <div class="service-card-icon"><i class="fas fa-heart-pulse"></i></div>
+                            <h3>Echocardiography</h3>
+                            <p>Non-invasive ultrasound imaging to assess heart structure, valves, and blood flow in real time.</p>
+                            <a href="services.html" class="service-card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="service-card fade-up">
+                        <img src="assets/images/service-catheter.jpg" alt="Catheterization" class="service-card-img">
+                        <div class="service-card-body">
+                            <div class="service-card-icon"><i class="fas fa-syringe"></i></div>
+                            <h3>Cardiac Catheterization</h3>
+                            <p>Minimally invasive diagnostic and treatment procedures for coronary artery disease.</p>
+                            <a href="services.html" class="service-card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="service-card fade-up">
+                        <img src="assets/images/service-stress-test.jpg" alt="Stress Testing" class="service-card-img">
+                        <div class="service-card-body">
+                            <div class="service-card-icon"><i class="fas fa-running"></i></div>
+                            <h3>Stress Testing</h3>
+                            <p>Exercise and pharmacological stress tests to evaluate heart performance under exertion.</p>
+                            <a href="services.html" class="service-card-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARDIOVASCULAR RISK ASSESSMENT TOOL -->
+        <section class="section bg-alt cardiac-risk-section">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-heart-circle-check"></i> Self-Assessment Tool</span>
+                    <h2 class="section-title">Know Your Heart Risk: 60-Second Cardiovascular Assessment</h2>
+                    <p class="section-desc">Assess your cardiovascular profile using standard clinical indicators. Receive an immediate risk evaluation and personalized diagnostic next steps.</p>
+                </div>
+                <div class="risk-screener-grid fade-up">
+                    <div class="risk-form-card">
+                        <div class="risk-step-title"><i class="fas fa-user"></i> 1. Select Your Age Group</div>
+                        <div class="risk-pill-selector age-selector">
+                            <button type="button" class="risk-pill-btn active" data-val="<35">&lt; 35 yrs</button>
+                            <button type="button" class="risk-pill-btn" data-val="35-49">35 – 49 yrs</button>
+                            <button type="button" class="risk-pill-btn" data-val="50-64">50 – 64 yrs</button>
+                            <button type="button" class="risk-pill-btn" data-val="65+">65+ yrs</button>
+                        </div>
+
+                        <div class="risk-step-title"><i class="fas fa-venus-mars"></i> 2. Biological Sex</div>
+                        <div class="risk-pill-selector">
+                            <button type="button" class="risk-pill-btn active">Male</button>
+                            <button type="button" class="risk-pill-btn">Female</button>
+                        </div>
+
+                        <div class="risk-step-title"><i class="fas fa-notes-medical"></i> 3. Clinical Biomarkers & Lifestyle Factors</div>
+                        <div class="risk-checkbox-grid">
+                            <label class="risk-check-label">
+                                <input type="checkbox" class="risk-factor-chk" value="bp">
+                                <span>High Blood Pressure (&gt;130/80)</span>
+                            </label>
+                            <label class="risk-check-label">
+                                <input type="checkbox" class="risk-factor-chk" value="chol">
+                                <span>Elevated Cholesterol (&gt;200)</span>
+                            </label>
+                            <label class="risk-check-label">
+                                <input type="checkbox" class="risk-factor-chk" value="smoke">
+                                <span>History of Smoking / Tobacco</span>
+                            </label>
+                            <label class="risk-check-label">
+                                <input type="checkbox" class="risk-factor-chk" value="family">
+                                <span>Family History of Early Heart Disease</span>
+                            </label>
+                            <label class="risk-check-label">
+                                <input type="checkbox" class="risk-factor-chk" value="diabetes">
+                                <span>Type 2 Diabetes / Glucose Strain</span>
+                            </label>
+                            <label class="risk-check-label">
+                                <input type="checkbox" class="risk-factor-chk" value="sedentary">
+                                <span>Sedentary Lifestyle (&lt;150m wk)</span>
+                            </label>
+                        </div>
+
+                        <div class="risk-step-title"><i class="fas fa-stethoscope"></i> 4. Symptoms in Past 30 Days</div>
+                        <div class="risk-checkbox-grid">
+                            <label class="risk-check-label">
+                                <input type="checkbox" class="risk-symptom-chk" value="chest_pain">
+                                <span>Chest Discomfort / Tightness</span>
+                            </label>
+                            <label class="risk-check-label">
+                                <input type="checkbox" class="risk-symptom-chk" value="sob">
+                                <span>Shortness of Breath Climbing Stairs</span>
+                            </label>
+                            <label class="risk-check-label">
+                                <input type="checkbox" class="risk-symptom-chk" value="palpitations">
+                                <span>Occasional Heart Palpitations / Flutter</span>
+                            </label>
+                            <label class="risk-check-label">
+                                <input type="checkbox" class="risk-symptom-chk" value="dizziness">
+                                <span>Unexplained Fatigue</span>
+                            </label>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-lg w-100" id="btnCalculateRisk">
+                            <i class="fas fa-calculator"></i> Calculate My Cardiac Risk
+                        </button>
+                    </div>
+
+                    <div class="risk-result-card">
+                        <div>
+                            <div class="risk-step-title"><i class="fas fa-chart-pie"></i> Clinical Assessment Result</div>
+                            <div class="risk-meter-wrapper">
+                                <div class="risk-score-circle" id="riskScoreCircle">
+                                    <div class="risk-score-val" id="riskScoreVal">5%</div>
+                                    <div class="risk-score-label">10-Yr Risk</div>
+                                </div>
+                                <span class="risk-status-badge" id="riskStatusBadge">Low Preventative Risk</span>
+                            </div>
+                            <div class="risk-recommendation-box">
+                                <div class="risk-rec-title" id="riskRecTitle">Healthy Cardiovascular Baseline</div>
+                                <p class="risk-rec-text" id="riskRecText">Your cardiovascular indicators reflect a healthy baseline. Continue maintaining heart-healthy nutrition and regular aerobic exercise, and schedule routine annual cardiovascular wellness checks.</p>
+                            </div>
+
+                            <div class="risk-clinical-actions" id="riskClinicalActions">
+                                <div class="risk-actions-header">
+                                    <i class="fas fa-clipboard-check"></i>
+                                    <span>Recommended Clinical Protocol</span>
+                                </div>
+                                <div class="risk-actions-list" id="riskActionsList">
+                                    <div class="risk-action-item">
+                                        <div class="risk-action-icon"><i class="fas fa-heart-pulse"></i></div>
+                                        <div class="risk-action-info">
+                                            <div class="risk-action-title">12-Lead Baseline ECG</div>
+                                            <div class="risk-action-desc">Establish resting electrical conduction profile</div>
+                                        </div>
+                                    </div>
+    
+                                   
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <a href="contact.html" class="btn btn-primary w-100" id="riskCtaBtn">
+                                <i class="fas fa-calendar-check"></i> Schedule Routine Checkup
+                            </a>
+                            <p class="risk-disclaimer">
+                                <i class="fas fa-info-circle"></i> Educational tool based on ACC/AHA cardiovascular guidelines. For severe chest pain, dial <strong>(555) 911-HEART</strong> immediately.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SPLIT -->
+        <section class="section">
+            <div class="container">
+                <div class="about-split">
+                    <div class="fade-up about-img-wrap">
+                        <img src="assets/images/about-clinic.jpg" alt="CardioVita Clinic" class="about-img">
+                    </div>
+                    <div class="fade-up">
+                        <span class="section-tag"><i class="fas fa-stethoscope"></i> About Us</span>
+                        <h2 class="section-title">Leading the Way in Heart Health</h2>
+                        <p class="section-desc">For over 25 years, CardioVita has been at the forefront of cardiovascular medicine, combining cutting-edge technology with compassionate care to deliver exceptional outcomes for our patients.</p>
+                        <div class="about-features">
+                            <div class="about-feat">
+                                <div class="about-feat-icon"><i class="fas fa-user-md"></i></div>
+                                <div>
+                                    <h4 style="font-size:.9375rem;margin-bottom:.15rem">Expert Cardiologists</h4>
+                                    <p style="font-size:.84375rem">Board-certified specialists with decades of combined experience.</p>
+                                </div>
+                            </div>
+                            <div class="about-feat">
+                                <div class="about-feat-icon"><i class="fas fa-microscope"></i></div>
+                                <div>
+                                    <h4 style="font-size:.9375rem;margin-bottom:.15rem">Advanced Technology</h4>
+                                    <p style="font-size:.84375rem">State-of-the-art diagnostic and interventional equipment.</p>
+                                </div>
+                            </div>
+                            <div class="about-feat">
+                                <div class="about-feat-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                                <div>
+                                    <h4 style="font-size:.9375rem;margin-bottom:.15rem">Patient-First Approach</h4>
+                                    <p style="font-size:.84375rem">Personalized treatment plans tailored to your unique needs.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="about.html" class="btn btn-primary">Learn More About Us</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS PROCESS -->
+        <section class="section bg-alt">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-list-check"></i> How It Works</span>
+                    <h2 class="section-title">Your Journey to Better Heart Health</h2>
+                    <p class="section-desc">Our streamlined process ensures you receive prompt, thorough, and personalized cardiac care from start to finish.</p>
+                </div>
+                <div class="process-grid">
+                    <div class="process-card fade-up">
+                        <div class="process-num">1</div>
+                        <img src="assets/images/process-step1.jpg" alt="Book Appointment" class="process-img">
+                        <h4>Book Appointment</h4>
+                        <p>Schedule your visit online or call our team for a convenient time.</p>
+                    </div>
+                    <div class="process-card fade-up">
+                        <div class="process-num">2</div>
+                        <img src="assets/images/process-step2.jpg" alt="Initial Assessment" class="process-img">
+                        <h4>Initial Assessment</h4>
+                        <p>Comprehensive evaluation assessment including medical history review.</p>
+                    </div>
+                    <div class="process-card fade-up">
+                        <div class="process-num">3</div>
+                        <img src="assets/images/process-step3.jpg" alt="Treatment Plan" class="process-img">
+                        <h4>Treatment Plan</h4>
+                        <p>Your cardiologist creates a customized treatment plan suited to your condition.</p>
+                    </div>
+                    <div class="process-card fade-up">
+                        <div class="process-num">4</div>
+                        <img src="assets/images/process-step4.jpg" alt="Follow-Up Care" class="process-img">
+                        <h4>Follow-Up Care</h4>
+                        <p>Ongoing monitoring and follow-up visits to track your progress and recovery.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHEST PAIN TRIAGE & EMERGENCY PROTOCOL -->
+        <section class="section triage-section">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag" style="background:rgba(239,68,68,0.12);color:#DC2626"><i class="fas fa-truck-medical"></i> Emergency Response</span>
+                    <h2 class="section-title">Chest Pain Triage & Rapid Emergency Protocol</h2>
+                    <p class="section-desc">When cardiac symptoms strike, minutes determine heart muscle survival. Learn our rapid triage pathways and immediate response standards.</p>
+                </div>
+                <div class="triage-grid fade-up">
+                    <!-- Acute Emergency -->
+                    <div class="triage-card critical">
+                        <div>
+                            <span class="triage-badge danger"><i class="fas fa-triangle-exclamation"></i> Immediate Emergency</span>
+                            <div class="triage-icon-wrap"><i class="fas fa-heart-crack"></i></div>
+                            <h3>Heart Attack Warning Signs</h3>
+                            <p>Call 911 or our Emergency Hotline immediately. Every second of delay impacts cardiac muscle preservation.</p>
+                            <ul class="triage-symptoms-list">
+                                <li><i class="fas fa-circle-exclamation"></i> <span>Crushing central chest heaviness, pressure, or tightness</span></li>
+                                <li><i class="fas fa-circle-exclamation"></i> <span>Radiating numbness or pain to left arm, neck, back, or jaw</span></li>
+                                <li><i class="fas fa-circle-exclamation"></i> <span>Cold sweats, sudden dizziness, nausea, or impending doom</span></li>
+                            </ul>
+                        </div>
+                        <div class="triage-action-box">
+                            <a href="tel:5559114327" class="btn btn-primary w-100" style="background:#DC2626;border-color:#DC2626">
+                                <i class="fas fa-phone-volume"></i> Emergency: (555) 911-HEART
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Urgent Walk-in -->
+                    <div class="triage-card urgent">
+                        <div>
+                            <span class="triage-badge warning"><i class="fas fa-clock"></i> Same-Day Walk-In</span>
+                            <div class="triage-icon-wrap"><i class="fas fa-user-doctor"></i></div>
+                            <h3>Acute Symptom Evaluation</h3>
+                            <p>For urgent new-onset symptoms that require same-day physician evaluation and rhythm diagnostics.</p>
+                            <ul class="triage-symptoms-list">
+                                <li><i class="fas fa-circle-dot"></i> <span>Rapid palpitations or fluttering heartbeat lasting &gt; 15 mins</span></li>
+                                <li><i class="fas fa-circle-dot"></i> <span>Shortness of breath climbing stairs or when resting flat</span></li>
+                                <li><i class="fas fa-circle-dot"></i> <span>Unexplained bilateral fluid retention or ankle swelling</span></li>
+                            </ul>
+                        </div>
+                        <div class="triage-action-box">
+                            <a href="contact.html" class="btn btn-outline w-100">
+                                <i class="fas fa-location-dot"></i> Walk-In Clinic Directions
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Direct Cath Lab Guarantee -->
+                    <div class="triage-card cathlab">
+                        <div>
+                            <span class="triage-badge success"><i class="fas fa-shield-halved"></i> Fast-Track Protocol</span>
+                            <div class="triage-icon-wrap"><i class="fas fa-heart-circle-bolt"></i></div>
+                            <h3>Cath Lab Guarantee</h3>
+                            <p>Our STEMI emergency protocol bypasses general triage to route acute coronary alerts directly into our surgical suite.</p>
+                            <ul class="triage-symptoms-list">
+                                <li><i class="fas fa-check"></i> <span><strong>&lt; 45 Minute</strong> Door-to-Balloon Time (National avg: 90m)</span></li>
+                                <li><i class="fas fa-check"></i> <span>Direct ambulance bay into biplane catheterization suite</span></li>
+                                <li><i class="fas fa-check"></i> <span>On-site 24/7 board-certified interventional surgical team</span></li>
+                            </ul>
+                        </div>
+                        <div class="triage-action-box">
+                            <a href="services.html" class="btn btn-outline-secondary w-100">
+                                <i class="fas fa-hospital"></i> Explore Cath Lab Technology
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOG PREVIEW -->
+        <section class="section bg-alt">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-newspaper"></i> Health Blog</span>
+                    <h2 class="section-title">Latest Heart Health Insights</h2>
+                    <p class="section-desc">Stay informed with expert articles on cardiovascular health, prevention tips, and the latest advancements in cardiac care.</p>
+                </div>
+                <div class="blog-grid">
+                    <div class="blog-card fade-up">
+                        <img src="assets/images/blog-cholesterol.jpg" alt="Cholesterol Management" class="blog-card-img">
+                        <div class="blog-card-body">
+                            <div class="blog-meta">
+                                <span class="blog-category">Prevention</span>
+                                <span class="blog-date">Nov 15, 2024</span>
+                            </div>
+                            <h3>Understanding Cholesterol levels for heart</h3>
+                            <p>Learn how to interpret your cholesterol levels and what lifestyle changes can improve your heart health significantly.</p>
+                            <a href="coming-soon.html" class="service-card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="blog-card fade-up">
+                        <img src="assets/images/blog-exercise.jpg" alt="Heart Exercise" class="blog-card-img">
+                        <div class="blog-card-body">
+                            <div class="blog-meta">
+                                <span class="blog-category">Wellness</span>
+                                <span class="blog-date">Nov 8, 2024</span>
+                            </div>
+                            <h3>The Best Exercises for a Healthy Heart at Any Age</h3>
+                            <p>Discover the most effective cardiovascular exercises recommended by our cardiologists for optimal heart fitness.</p>
+                            <a href="coming-soon.html" class="service-card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="blog-card fade-up">
+                        <img src="assets/images/blog-diet.jpg" alt="Heart-Healthy Diet" class="blog-card-img">
+                        <div class="blog-card-body">
+                            <div class="blog-meta">
+                                <span class="blog-category">Nutrition</span>
+                                <span class="blog-date">Oct 28, 2024</span>
+                            </div>
+                            <h3>Heart-Healthy Diet: Foods That Protect Your Cardiovascular System</h3>
+                            <p>A comprehensive guide to foods that lower blood pressure, reduce inflammation, and support overall cardiac wellness.</p>
+                            <a href="coming-soon.html" class="service-card-link">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-quote-left"></i> Testimonials</span>
+                    <h2 class="section-title">What Our Patients Say</h2>
+                    <p class="section-desc">Real stories from patients whose lives have been transformed by our dedicated cardiac care team.</p>
+                </div>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card fade-up">
+                        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="testimonial-text">"After my heart attack, Dr. Mitchell and the CardioVita team saved my life. Their quick response and expert care gave me a second chance. I'm now healthier."</p>
+                        <div class="testimonial-author">
+                            <img src="assets/images/testimonial-1.jpg" alt="Michael R." class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h4>Michael R.</h4>
+                                <p>Heart Attack Recovery</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card fade-up">
+                        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p class="testimonial-text">"The comprehensive cardiac screening detected an issue I didn't even know I had. Thanks to early detection, I was treated before it became serious. Truly grateful."</p>
+                        <div class="testimonial-author">
+                            <img src="assets/images/testimonial-2.jpg" alt="Sarah L." class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h4>Sarah L.</h4>
+                                <p>Preventive Screening</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card fade-up">
+                        <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-stroke"></i></div>
+                        <p class="testimonial-text">"Living with atrial fibrillation was challenging until I found CardioVita. Dr. Chen's electrophysiology expertise changed my life. I finally feel normal again."</p>
+                        <div class="testimonial-author">
+                            <img src="assets/images/testimonial-3.jpg" alt="David K." class="testimonial-avatar">
+                            <div class="testimonial-info">
+                                <h4>David K.</h4>
+                                <p>Atrial Fibrillation Treatment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ ACCORDION -->
+        <section class="section bg-alt">
+            <div class="container">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag"><i class="fas fa-circle-question"></i> FAQ</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-desc">Find answers to common questions about our cardiology services, appointments, and patient care.</p>
+                </div>
+                <div style="max-width:800px;margin:0 auto">
+                    <div class="faq-item active fade-up">
+                        <button class="faq-question">
+                            <span>What symptoms should prompt a visit to a cardiologist?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>You should see a cardiologist if you experience chest pain, shortness of breath, dizziness, irregular heartbeat, persistent fatigue, swelling in legs or ankles, or if you have risk factors like high blood pressure, diabetes, or a family history of heart disease.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-up">
+                        <button class="faq-question">
+                            <span>What cardiac services does CardioVita offer?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We offer comprehensive services including ECG monitoring, echocardiography, cardiac catheterization, stress testing, electrophysiology studies, nuclear cardiology, preventive screenings, cardiac rehabilitation, and emergency cardiac care.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-up">
+                        <button class="faq-question">
+                            <span>Do you accept health insurance?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes, we accept most major health insurance plans including Aetna, BlueCross BlueShield, Cigna, UnitedHealthcare, Humana, and Medicare. Please contact our billing team to verify your specific coverage before your visit.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-up">
+                        <button class="faq-question">
+                            <span>How do I schedule an appointment?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>You can schedule an appointment by calling +1 (800) 432-7428, using our online booking system through the patient dashboard, or visiting our contact page. We offer both in-person and telehealth consultations.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item fade-up">
+                        <button class="faq-question">
+                            <span>What should I do in a cardiac emergency?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>If you or someone else is experiencing a cardiac emergency such as severe chest pain, difficulty breathing, or loss of consciousness, call 911 immediately. Our emergency cardiac unit is available 24/7 for urgent cases.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section class="cta-normal-section">
+            <div class="container">
+                <div class="cta-normal-card fade-up">
+                    <div class="cta-normal-inner">
+                        <div class="cta-normal-badge">
+                            <i class="fas fa-heart-pulse"></i> Priority Cardiac Care
+                        </div>
+                        <h2 class="cta-normal-title">Take the First Step Toward a Healthier Heart</h2>
+                        <p class="cta-normal-desc">Don't wait for symptoms. Schedule your comprehensive cardiac screening today and gain peace of mind with our board-certified cardiologists.</p>
+                        <div class="cta-normal-actions">
+                            <a href="contact.html" class="btn btn-white btn-lg">
+                                <i class="fas fa-calendar-check" style="margin-right:0.4rem;"></i> Book a Consultation
+                            </a>
+                            <a href="pricing.html" class="btn btn-outline-white btn-lg">
+                                <i class="fas fa-file-invoice-dollar" style="margin-right:0.4rem;"></i> View Pricing Plans
+                            </a>
+                        </div>
+                        <div class="cta-normal-features">
+                            <span class="cta-normal-feature-item"><i class="fas fa-circle-check"></i> Same-Day Consultations</span>
+                            <span class="cta-normal-feature-item"><i class="fas fa-circle-check"></i> Direct Insurance Billing</span>
+                            <span class="cta-normal-feature-item"><i class="fas fa-circle-check"></i> Board-Certified Specialists</span>
+                            <span class="cta-normal-feature-item"><i class="fas fa-circle-check"></i> 24/7 Rapid Emergency Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+</body>
+</html>
